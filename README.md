@@ -6,10 +6,9 @@ Shelby Agent Console 1.0.0 · macOS · DeepSeek Harness 桌面插件 · MIT
 
 [交互版手册](https://shelby.dpdns.org/2a518e8bafa71c2d25c38435.html) · [源码](https://github.com/shelby982/shelby-agent-console) · [MIT 许可](LICENSE)
 
-![工作入口](docs/screens/work.png)
-![执行看板](docs/screens/board.png)
-![任务详情](docs/screens/detail.png)
-![发布面板](docs/screens/publish.png)
+![从新建工作、查看看板、核对成果到发布确认的 24 秒操作演示](docs/tour.gif)
+
+[打开可暂停、跳步和查看原图的交互演示](https://shelby.dpdns.org/2a518e8bafa71c2d25c38435.html)
 
 ## 设计 | 从一次交付倒推产品结构
 

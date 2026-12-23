@@ -1,0 +1,35 @@
+<style>
+#tour{margin-bottom:42px}
+#tour h2{font-size:24px;margin:0}
+#tour .row{margin-bottom:14px}
+#player{border:1px solid #bfd0c9;border-radius:16px;background:#fff;overflow:hidden}
+#chapters{display:flex;padding:0 2%;background:#fff}
+#chapters button{flex:1;padding:17px 0;color:#546962;position:relative}
+#chapters button[aria-current=true]{color:#00684f;background:#f1f8f4}
+#chapters button:after{content:'';position:absolute;inset:auto 1% 0;height:3px;background:#08785f;transform-origin:left;transform:scaleX(var(--p,0))}
+#chapters i{font:14px monospace;margin-right:8px}
+#scene{aspect-ratio:2.42;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#fbfcfa,#dceae4)}
+#screen{position:absolute;transform-origin:0 0;box-shadow:0 12px 32px #123e3226;border-radius:8px;background:white}
+#screen img{display:block;width:100%;border-radius:8px}
+#ring{position:absolute;border:2px solid #d85529;border-radius:7px;box-shadow:0 0 0 4px #ff8c542a}
+#pointer{position:absolute;filter:drop-shadow(1px 3px 2px #06202750);width:24px}
+#typing{position:absolute;left:7.4%;top:63%;width:83%;height:10%;background:white;color:#243b35;white-space:nowrap;line-height:1.7}
+#caption{background:#14383b;color:white;padding:16px 3%;display:flex;gap:18px;align-items:center}
+#caption b{color:#a8e3ce;white-space:nowrap;font:16px monospace}
+#actions{display:flex;align-items:center;gap:10px;padding:12px 2%;flex-wrap:wrap}
+#actions button{padding:8px 12px;border-radius:8px;background:#edf3ef;font-size:14px}
+#actions #play{color:white;background:#08654f;min-width:84px}
+#actions #original{margin-left:auto}
+#tour small{display:block;margin-top:10px;color:#536e65}
+@media(max-width:650px){#scene{aspect-ratio:1.48}#chapters i{display:block;margin:0 0 4px}#chapters button{font-size:13px;padding:10px 0}#caption{min-height:90px;font-size:14px;gap:10px}#actions{gap:5px}#actions button{font-size:13px;padding:8px}#actions #play{min-width:68px}#pointer{width:19px}}
+@media screen{.shots{display:none}}
+@media print{#tour{display:none}}
+</style>
+<div id="tour"><div class="row"><h2>从新建工作到发布</h2><small>操作演示　/　24 秒</small></div>
+<div id="player">
+<div id="chapters" aria-label="选择演示步骤"></div>
+<div id="scene" aria-hidden="true"><div id="screen"><img id="still" alt=""><div id="typing"></div></div><div id="ring"></div>
+<svg id="pointer" viewBox="0 0 28 34"><path d="M2 2L25 19L15 20L21 30L15 33L10 22L3 29Z" fill="#152f35" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg></div>
+<div id="caption"><b></b><span></span></div>
+<div id="actions"><button id="play">▶ 播放</button><button id="backStep" aria-label="上一步">←</button><button id="nextStep" aria-label="下一步">→</button><button id="restart">重播</button><button id="original">查看原图 ↗</button></div>
+</div><small>基于真实截图的操作演示，已省略规划和等待时间。演示不会发起任务或发布内容。</small></div>

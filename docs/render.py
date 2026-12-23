@@ -54,6 +54,8 @@ page=page.replace('@@MAIN@@','<aside>'+''.join(nav)+'</aside>\n'+'\n'.join(main)
 page=page.replace('@@FLOW@@',json.dumps(flow,ensure_ascii=False))
 for name in ['work','board','detail','publish']:
     page=page.replace('@@'+name+'@@',base64.b64encode((here/'screens'/(name+'.png')).read_bytes()).decode())
+page=page.replace('<div class="shots">',(here/'tour.html').read_text()+'<div class="shots">')
+page=page.replace('</script>',(here/'tour.js').read_text()+'</script>')
 assert '@@' not in page
 dest=here.parent/'dist/dsh-agent.html'
 dest.parent.mkdir(exist_ok=True)
