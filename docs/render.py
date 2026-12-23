@@ -1,0 +1,61 @@
+"""Render the documented README subset without external Markdown dependencies."""
+import base64, html, json, re
+from pathlib import Path
+
+here=Path(__file__).resolve().parent
+intro,*sections=(here.parent/'README.md').read_text().split('\n## ')
+ids=['idea','install','arch','how','cases','cost','publish','faq']
+assert len(ids)==len(sections)
+nav=[]
+main=[]
+flow=[]
+
+def inline(text):
+    return re.sub(r'`([^`]+)`',r'<code>\1</code>',html.escape(text))
+
+for num,(key,section) in enumerate(zip(ids,sections),1):
+    header,*blocks=section.strip().split('\n\n')
+    label,title=header.split(' | ')
+    nav.append(f'<a href="#{key}">{label}</a>')
+    main.append(f'<section id="{key}"><small>{num:02}　/　{label}</small><h2>{title}</h2>')
+    cases=0
+    if key=='cases':
+        main.append('<div class="tabs"><button aria-pressed="true">材料编写</button><button aria-pressed="false">网页研发</button></div>')
+    parts=iter(blocks)
+    first=True
+    for block in parts:
+        if block.startswith('#### '):
+            q=inline(block[5:])
+            answer=inline(next(parts))
+            if key=='how':
+                if not flow:main.append((here/'map.html').read_text())
+                flow.append([*q.split(' | '),answer])
+            else:
+                opened=' open' if first else ''
+                main.append(f'<details{opened}><summary>{q}</summary><p>{answer}</p></details>')
+                first=False
+        elif block.startswith('### '):
+            if key=='cases':
+                main.append('<div class="case" hidden>' if cases else '<div class="case">')
+                cases+=1
+            main.append('<h3>'+inline(block[4:])+'</h3>')
+        elif block.startswith('```'):
+            assert block.endswith('```')
+            code=html.escape('\n'.join(block.splitlines()[1:-1]))
+            if key=='cases':
+                main.append('<div class="template"><div class="row"><b>工作要求</b><button class="copy">复制模板</button></div><pre>'+code+'</pre></div></div>')
+            else:main.append('<pre>'+code+'</pre>')
+        else:
+            main.append('<p>'+inline(block)+'</p>')
+    main.append('</section>')
+assert len(flow)==6
+page=(here/'layout.html').read_text().replace('@@INTRO@@',inline(intro.split('\n\n')[2]))
+page=page.replace('@@MAIN@@','<aside>'+''.join(nav)+'</aside>\n'+'\n'.join(main))
+page=page.replace('@@FLOW@@',json.dumps(flow,ensure_ascii=False))
+for name in ['work','board','detail','publish']:
+    page=page.replace('@@'+name+'@@',base64.b64encode((here/'screens'/(name+'.png')).read_bytes()).decode())
+assert '@@' not in page
+dest=here.parent/'dist/dsh-agent.html'
+dest.parent.mkdir(exist_ok=True)
+dest.write_text(page)
+print(dest)
