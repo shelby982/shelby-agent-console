@@ -8,28 +8,77 @@
 #chapters button[aria-current=true]{color:#00684f;background:#f1f8f4}
 #chapters button:after{content:'';position:absolute;inset:auto 1% 0;height:3px;background:#08785f;transform-origin:left;transform:scaleX(var(--p,0))}
 #chapters i{font:14px monospace;margin-right:8px}
-#scene{aspect-ratio:2.42;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#fbfcfa,#dceae4)}
-#screen{position:absolute;transform-origin:0 0;box-shadow:0 12px 32px #123e3226;border-radius:8px;background:white}
-#screen img{display:block;width:100%;border-radius:8px}
-#ring{position:absolute;border:2px solid #d85529;border-radius:7px;box-shadow:0 0 0 4px #ff8c542a}
-#pointer{position:absolute;filter:drop-shadow(1px 3px 2px #06202750);width:24px}
-#typing{position:absolute;left:7.4%;top:63%;width:83%;height:10%;background:white;color:#243b35;white-space:nowrap;line-height:1.7}
+#scene{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(#bccfc78a .9px,transparent 1px) 0 0/17px 17px,#edf3ee;padding:26px 4%;font-size:clamp(15px,1.6vw,18px);line-height:1.5}
+#brief{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:10px}
+#brief strong{font-size:1.18em;letter-spacing:-.03em}
+#brief span,#paper .eyebrow{font:600 12px monospace;color:#42665d}
+#network{position:relative;display:grid;grid-template-columns:43% 41%;justify-content:space-between;align-items:center}
+#routes{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+#agents{display:grid;gap:12px}
+.unit,#paper{background:#fff;border-radius:13px;border:1px solid #c9d9d1;box-shadow:0 5px 12px #25452f09;position:relative}
+.unit{padding:12px 14px;display:flex;align-items:center;gap:12px;overflow:hidden}
+.unit .badge{display:grid;place-items:center;background:var(--shade);color:var(--ink);height:39px;width:39px;flex:none;border-radius:11px;font:bold 17px monospace}
+.unit strong,.unit span{display:block}
+.unit span{font-size:.83em;color:#49615e}
+.unit em{font:600 12px system-ui;margin-left:auto;color:var(--ink)}
+.unit .meter{position:absolute;bottom:0;left:0;height:3px;width:100%;background:var(--ink);transform-origin:left}
+#paper{padding:19px 6%;border-top:4px solid #19664f;box-shadow:0 10px 24px #24493914}
+#paper strong{display:block;font-size:1.18em;margin:5px 0 12px}
+#paper .numbers{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.numbers b{font:600 1.65em/1.25 Georgia;color:#154938;display:block}
+.numbers span{font-size:.8em;color:#567169}
+#metric{margin:12px 0;padding:8px 10px;border-radius:8px;background:#eef4f0;color:#285349;font-weight:600}
+#metric.bad{background:#ffede5;color:#ab3c20}
+#metric.good{background:#d9f5e6;color:#006547}
+#why{font-size:.82em;color:#455c56;min-height:3em}
+#ledger{margin-top:20px;display:flex;gap:10px;font:600 14px/1.5 system-ui;align-items:center}
+#ledger b{color:#00654f}
 #caption{background:#14383b;color:white;padding:16px 3%;display:flex;gap:18px;align-items:center}
 #caption b{color:#a8e3ce;white-space:nowrap;font:16px monospace}
+#timeline{width:95%;display:block;accent-color:#08654f;margin:12px auto 0;cursor:pointer}
+#clock{font:12px monospace}
+@media(max-width:680px){
+#scene{padding:16px 3%;font-size:14px}
+#brief{display:block;margin-bottom:12px}
+#brief span{display:block;margin-top:4px}
+#network{grid-template-columns:40% 46%}
+.unit{display:block;padding:9px 6px;min-height:88px}
+.unit .badge{display:none}
+.unit em{display:block;margin-top:4px}
+.unit span{font-size:12px}
+#paper{padding:12px 7px}
+#paper .eyebrow{font-size:10px}
+#paper strong{font-size:15px}
+.numbers b{font-size:1.4em}
+#metric{font-size:13px;padding:7px 4px}
+#why{min-height:5.8em}
+#ledger{font-size:12px;margin-top:12px;min-height:36px;gap:5px}
+#clock{display:none}
+}
 #actions{display:flex;align-items:center;gap:10px;padding:12px 2%;flex-wrap:wrap}
 #actions button{padding:8px 12px;border-radius:8px;background:#edf3ef;font-size:14px}
 #actions #play{color:white;background:#08654f;min-width:84px}
 #actions #original{margin-left:auto}
 #tour small{display:block;margin-top:10px;color:#536e65}
-@media(max-width:650px){#scene{aspect-ratio:1.48}#chapters i{display:block;margin:0 0 4px}#chapters button{font-size:13px;padding:10px 0}#caption{min-height:90px;font-size:14px;gap:10px}#actions{gap:5px}#actions button{font-size:13px;padding:8px}#actions #play{min-width:68px}#pointer{width:19px}}
+@media(max-width:650px){#chapters i{display:block;margin:0 0 4px}#chapters button{font-size:13px;padding:10px 0}#caption{min-height:90px;font-size:14px;gap:10px}#actions{gap:5px}#actions button{font-size:13px;padding:8px}#actions #play{min-width:68px}}
 @media screen{.shots{display:none}}
 @media print{#tour{display:none}}
 </style>
-<div id="tour"><div class="row"><h2>从新建工作到发布</h2><small>操作演示　/　24 秒</small></div>
+<div id="tour"><div class="row"><h2>一份周报，怎样通过验收？</h2><small>流程图解　/　36 秒</small></div>
 <div id="player">
 <div id="chapters" aria-label="选择演示步骤"></div>
-<div id="scene" aria-hidden="true"><div id="screen"><img id="still" alt=""><div id="typing"></div></div><div id="ring"></div>
-<svg id="pointer" viewBox="0 0 28 34"><path d="M2 2L25 19L15 20L21 30L15 33L10 22L3 29Z" fill="#152f35" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg></div>
+<div id="scene">
+<div id="brief"><strong>本周订单 · 一页简报</strong><span>验收条件　数字有出处，增幅能复算</span></div>
+<div id="network">
+<svg id="routes" aria-hidden="true"></svg>
+<div id="agents"></div>
+<div id="paper">
+<div class="eyebrow" id="revision"></div>
+<strong id="headline"></strong>
+<div class="numbers"><span>上周<b id="oldN"></b></span>→<span>本周<b id="newN"></b></span></div>
+<div id="metric"></div><div id="why"></div>
+</div></div>
+<div id="ledger"><b id="phase"></b><span id="actionNote"></span></div></div>
 <div id="caption"><b></b><span></span></div>
-<div id="actions"><button id="play">▶ 播放</button><button id="backStep" aria-label="上一步">←</button><button id="nextStep" aria-label="下一步">→</button><button id="restart">重播</button><button id="original">查看原图 ↗</button></div>
-</div><small>基于真实截图的操作演示，已省略规划和等待时间。演示不会发起任务或发布内容。</small></div>
+<input id="timeline" aria-label="演示进度（秒）" type="range" min="0" max="36" step="0.1" value="0"><div id="actions"><button id="play">▶ 播放</button><button id="backStep" aria-label="上一步">←</button><button id="nextStep" aria-label="下一步">→</button><button id="restart">重播</button><span id="clock"></span><button id="original">实机截图 ↗</button></div>
+</div><small>示例分工，数据为模拟值。豆包仅提供可选标题建议，实际分配取决于授权和额度。</small></div>
