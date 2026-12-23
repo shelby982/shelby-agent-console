@@ -2,9 +2,15 @@
 
 Shelby Agent Console 1.0.0 · macOS · DeepSeek Harness 桌面插件 · MIT
 
-一份汇报改了三轮，怎么确认送审的是最后一版？一个网页在开发副本里能跑，合入项目后还能通过同样的测试吗？Shelby 把需求、任务、复核证据和成果版本放在同一条工作记录里。
+Shelby 是一款面向写作者和开发者的本地多 Agent 调度台。你只需在一个工作区写清交付目标和验收标准，就能拆分任务、安排分工、追踪进度，不必在多个聊天窗口之间反复搬运上下文。
 
-[交互版手册](https://shelby.dpdns.org/2a518e8bafa71c2d25c38435.html) · [源码](https://github.com/shelby982/shelby-agent-console) · [MIT 许可](LICENSE)
+写报告时，可以让 DSH 核对数据、豆包拟题、Codex 独立复算。发现增长率算错，就把公式退回修改，保留已核实的数据和标题。开发网页时，先在项目副本中验证改动，合入后再跑回归测试。
+
+调度台会参考任务类型、额度和预算安排执行端，减少重复调用。每版成果都关联当时的需求和复核记录，方便你确认改了什么、哪一版通过了验收。
+
+开源地址 · [github.com/shelby982/shelby-agent-console](https://github.com/shelby982/shelby-agent-console)
+
+[交互版手册](https://shelby.dpdns.org/2a518e8bafa71c2d25c38435.html) · [MIT 许可](LICENSE)
 
 ![周报案例：任务拆解、三端协作、错误退回与复验的 36 秒动画](docs/tour.gif)
 
