@@ -16,7 +16,7 @@ def inline(text):
 for num,(key,section) in enumerate(zip(ids,sections),1):
     header,*blocks=section.strip().split('\n\n')
     label,title=header.split(' | ')
-    nav.append(f'<a href="#{key}">{label}</a>')
+    nav.append(f'<a href="#{key}"><span>{num:02}</span>{label}</a>')
     main.append(f'<section id="{key}"><small>{num:02}　/　{label}</small><h2>{title}</h2>')
     if key=='idea':
         main.append('<p>'+inline(blocks.pop(0))+'</p><div class="cols">')
@@ -31,7 +31,15 @@ for num,(key,section) in enumerate(zip(ids,sections),1):
     parts=iter(blocks)
     first=True
     for block in parts:
-        if block.startswith('#### '):
+        if block.startswith('| '):
+            rows=[[inline(c.strip()) for c in row.strip('|').split('|')] for row in block.splitlines()]
+            assert len(rows)>2 and all(len(row)==len(rows[0]) for row in rows)
+            main.append('<table><thead><tr>'+''.join(f'<th scope="col">{c}</th>' for c in rows[0])+'</tr></thead><tbody>')
+            for row in rows[2:]:
+                cells=''.join(f'<td data-col="{rows[0][i]}">{c}</td>' for i,c in enumerate(row))
+                main.append('<tr>'+cells+'</tr>')
+            main.append('</tbody></table>')
+        elif block.startswith('#### '):
             q=inline(block[5:])
             answer=inline(next(parts))
             if key=='how':
@@ -45,7 +53,7 @@ for num,(key,section) in enumerate(zip(ids,sections),1):
             if key=='cases':
                 main.append('<div class="case" hidden>' if cases else '<div class="case">')
                 cases+=1
-            anchor=' id="cost"' if key=='how' else (' id="publish"' if block.startswith('### 按需发布') else '')
+            anchor=' id="cost"' if block.startswith('### 如何控制调用成本') else (' id="publish"' if block.startswith('### 按需发布') else '')
             main.append('<h3'+anchor+'>'+inline(block[4:])+'</h3>')
         elif block.startswith('```'):
             assert block.endswith('```')
@@ -76,7 +84,8 @@ management+='</div><div class="managerClose">'
 management+=''.join('<p>'+emphasis(v)+'</p>' for v in closing)
 management+=f'<p class="repoLink">开源地址 · <a href="{repo}" target="_blank" rel="noopener noreferrer">{repo[8:]} ↗</a></p></div>'
 page=(here/'layout.html').read_text().replace('@@INTRO@@',lead).replace('@@MANAGEMENT@@',management)
-page=page.replace('@@MAIN@@','<aside aria-label="文章目录">'+''.join(nav)+'</aside>\n'+'\n'.join(main))
+sidebar='<aside aria-label="文章目录"><button id="tocBtn" aria-expanded="false" aria-controls="tocList">目录　<span>核心能力</span></button><div id="tocList"><b>阅读目录</b>'+''.join(nav)+'</div></aside>'
+page=page.replace('@@MAIN@@','<div class="manual">'+sidebar+'<div class="chapters">'+''.join(main)+'</div></div>')
 page=page.replace('@@FLOW@@',json.dumps(flow,ensure_ascii=False))
 assert '@@' not in page
 dest=here.parent/'dist/dsh-agent.html'
