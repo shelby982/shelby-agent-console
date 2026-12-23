@@ -36,10 +36,6 @@ Shelby Agent Console 1.0.0 · macOS · DeepSeek Harness 桌面插件 · MIT
 
 [交互版手册](https://shelby.dpdns.org/2a518e8bafa71c2d25c38435.html) · [MIT 许可](LICENSE)
 
-![周报案例：任务拆解、三端协作、错误退回与复验的 36 秒动画](docs/tour.gif)
-
-[打开可暂停、跳步和查看原图的交互演示](https://shelby.dpdns.org/2a518e8bafa71c2d25c38435.html)
-
 ## 核心能力 | 哪些工作值得交给调度台
 
 一份材料要反复改稿，或一个网页要经过开发、测试和验收，最容易出错的地方往往是交接。调度台把每次交接需要的信息留在项目里，方便下一位执行者接手，也方便你在交付前核对。

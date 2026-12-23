@@ -57,31 +57,11 @@ section{padding:28px 0}
 <g fill="#123f4b"><circle cx="59" cy="157" r="29"/><rect x="144" y="40" width="103" height="42" rx="21"/><rect x="144" y="136" width="103" height="42" rx="21"/><rect x="144" y="232" width="103" height="42" rx="21"/><path d="M310 130l27 27-27 27-27-27Z"/></g><circle cx="389" cy="157" r="30" fill="#be4826"/>
 <g text-anchor="middle" font-size="15" font-family="system-ui" fill="white"><text x="59" y="162">工作</text><text x="195" y="66">DSH</text><text x="195" y="162">Codex</text><text x="195" y="258">豆包</text><text x="310" y="162" font-size="13">复核</text><text x="389" y="162">验收</text><text x="184" y="307" fill="#a43b1f" font-size="12">按问题返工</text></g></svg></div>
 @@MANAGEMENT@@
-<div class="shots"><div class="row"><h2>调度台截图</h2><small>点击截图查看大图</small></div><div class="gallery"><button class="shot" data-desc="描述希望得到的结果，或从已有工作继续。" aria-haspopup="dialog"><span class="frame"><img src="data:image/png;base64,@@work@@" alt="新建工作界面截图"></span><span class="cap"><i>01</i><b>新建工作</b><span>放大查看 ↗</span></span></button><button class="shot" data-desc="查看三个执行端和任务状态。灰色块遮住了具体用量。" aria-haspopup="dialog"><span class="frame"><img src="data:image/png;base64,@@board@@" alt="执行看板界面截图"></span><span class="cap"><i>02</i><b>执行看板</b><span>放大查看 ↗</span></span></button><button class="shot" data-desc="打开已交付网页，查看验收记录，或补充下一版要求。" aria-haspopup="dialog"><span class="frame"><img src="data:image/png;base64,@@detail@@" alt="工作详情界面截图"></span><span class="cap"><i>03</i><b>工作详情</b><span>放大查看 ↗</span></span></button><button class="shot" data-desc="核对公开标题和固定链接，按需复制、更新或撤回。" aria-haspopup="dialog"><span class="frame"><img src="data:image/png;base64,@@publish@@" alt="发布确认界面截图"></span><span class="cap"><i>04</i><b>发布确认</b><span>放大查看 ↗</span></span></button></div><p>截自 Shelby 桌面插件，示例为已公开的短视频研究项目。用量数据已遮挡。</p></div>
-<dialog id="viewer" class="viewer" aria-labelledby="shotName"><div class="row"><b id="shotName"></b><div class="tools"><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button><button id="zoom">原图</button><button id="exit">关闭</button></div></div><div class="viewport"><img id="large" alt=""></div><p id="desc"></p></dialog>
 @@MAIN@@
 <footer class="end"><span>shelby　/　产品与工程手记</span><a href="#top">回到顶部 ↑</a></footer></main>
 <script>
 const flow=@@FLOW@@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const viewer=$('#viewer'),shots=all('.shot'),viewport=$('.viewport')
-let current=0
-function zoom(on){viewport.classList.toggle('big',on);$('#zoom').textContent=on?'适应屏幕':'原图';viewport.scrollTo(0,0)}
-function showShot(i){
- current=(i+shots.length)%shots.length
- const card=shots[current],img=card.querySelector('img')
- $('#large').src=img.src;$('#large').alt=img.alt
- $('#shotName').textContent=(current+1)+' / '+shots.length+'　'+card.querySelector('b').textContent
- $('#desc').textContent=card.dataset.desc
- if(!viewer.open)viewer.showModal()
- zoom(false)
-}
-shots.forEach((b,i)=>b.onclick=()=>showShot(i))
-$('#prev').onclick=()=>showShot(current-1);$('#next').onclick=()=>showShot(current+1)
-$('#zoom').onclick=$('#large').onclick=()=>zoom(!viewport.classList.contains('big'))
-$('#exit').onclick=()=>viewer.close()
-viewer.onkeydown=e=>{if(e.key==='ArrowLeft')showShot(current-1);if(e.key==='ArrowRight')showShot(current+1)}
-viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 function display(i){$('#explain').innerHTML='<h3>'+flow[i][1]+'</h3><p>'+flow[i][2]+'</p>';all('#rail button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 flow.forEach(([label,title,body],i)=>{const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+label;b.onclick=()=>display(i);$('#rail').append(b);$('#printFlow').insertAdjacentHTML('beforeend','<h3>'+title+'</h3><p>'+body+'</p>')});display(0)
 all('.tabs button').forEach((b,i)=>b.onclick=()=>{all('.tabs button').forEach((el,k)=>el.setAttribute('aria-pressed',i===k));all('.case').forEach((el,k)=>el.hidden=i!==k)})
