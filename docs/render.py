@@ -63,9 +63,19 @@ assert len(flow)==6
 overview,links=intro.split('开源地址 · ',1)
 repo='https://github.com/shelby982/shelby-agent-console'
 assert links.startswith(f'[{repo[8:]}]({repo})')
-lead=''.join('<p>'+inline(p)+'</p>' for p in overview.strip().split('\n\n')[2:])
-lead+=f'<p class="repoLink">开源地址 · <a href="{repo}" target="_blank" rel="noopener noreferrer">{repo[8:]} ↗</a></p>'
-page=(here/'layout.html').read_text().replace('@@INTRO@@',lead)
+def emphasis(value):
+    return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',inline(value))
+
+paragraphs=overview.strip().split('\n\n')[2:]
+lead=''.join('<p>'+emphasis(v)+'</p>' for v in paragraphs[:3])
+cards,closing=paragraphs[3:11],paragraphs[11:]
+management='<div class="managerGrid">'
+for heading,description in zip(cards[::2],cards[1::2]):
+    management+=f'<article><h3>{emphasis(heading)}</h3><p>{inline(description)}</p></article>'
+management+='</div><div class="managerClose">'
+management+=''.join('<p>'+emphasis(v)+'</p>' for v in closing)
+management+=f'<p class="repoLink">开源地址 · <a href="{repo}" target="_blank" rel="noopener noreferrer">{repo[8:]} ↗</a></p></div>'
+page=(here/'layout.html').read_text().replace('@@INTRO@@',lead).replace('@@MANAGEMENT@@',management)
 page=page.replace('@@MAIN@@','<aside aria-label="文章目录">'+''.join(nav)+'</aside>\n'+'\n'.join(main))
 page=page.replace('@@FLOW@@',json.dumps(flow,ensure_ascii=False))
 for name in ['work','board','detail','publish']:

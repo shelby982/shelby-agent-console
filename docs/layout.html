@@ -37,6 +37,16 @@ aside{grid-template-columns:repeat(3,1fr);padding:3px 0}
 aside a{padding:3px 0;font-size:13px;line-height:22px}
 section{padding:28px 0}
 }
+
+.managerGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px}
+.managerGrid article{border-top:2px solid #295761;padding-top:14px}
+.managerGrid h3{margin:0 0 8px;font-size:18px;line-height:1.5}
+.managerGrid p,.managerClose p{margin:0;color:#364f54}
+.managerClose{margin:26px 0 44px}
+.managerClose p:nth-child(2){background:#e5efea;padding:14px 16px;color:#155748;border-radius:8px;margin:8px 0 18px;text-align:center;text-wrap:balance}
+.managerClose p:nth-child(4){font:700 22px/1.6 "Songti SC",serif;margin:18px 0 6px;color:#14383b}
+.managerClose .repoLink{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:760px){.managerGrid{grid-template-columns:1fr;gap:18px}.managerGrid h3{font-size:17px}.managerClose p:nth-child(2){font-size:14px;padding:12px 6px;word-break:keep-all}}
 </style></head><body id="top">
 <main><div class="hero"><div><small>SHELBY　/　1.0.0　·　MIT</small>
 <h1><span>DSH Agent</span>调度台</h1><h3>产品设计、系统架构与使用指南</h3>
@@ -46,6 +56,7 @@ section{padding:28px 0}
 <g fill="none" stroke="#276271" stroke-width="2"><path d="M63 157H100C133 157 104 61 150 61H238C295 61 253 157 310 157H375M100 157H310M100 157C133 157 104 253 150 253H238C295 253 253 157 310 157"/><path d="M310 182V290H63V184" stroke-dasharray="4 6" stroke="#bc5c38"/></g>
 <g fill="#123f4b"><circle cx="59" cy="157" r="29"/><rect x="144" y="40" width="103" height="42" rx="21"/><rect x="144" y="136" width="103" height="42" rx="21"/><rect x="144" y="232" width="103" height="42" rx="21"/><path d="M310 130l27 27-27 27-27-27Z"/></g><circle cx="389" cy="157" r="30" fill="#be4826"/>
 <g text-anchor="middle" font-size="15" font-family="system-ui" fill="white"><text x="59" y="162">工作</text><text x="195" y="66">DSH</text><text x="195" y="162">Codex</text><text x="195" y="258">豆包</text><text x="310" y="162" font-size="13">复核</text><text x="389" y="162">验收</text><text x="184" y="307" fill="#a43b1f" font-size="12">按问题返工</text></g></svg></div>
+@@MANAGEMENT@@
 <div class="shots"><div class="row"><h2>调度台截图</h2><small>点击截图查看大图</small></div><div class="gallery"><button class="shot" data-desc="描述希望得到的结果，或从已有工作继续。" aria-haspopup="dialog"><span class="frame"><img src="data:image/png;base64,@@work@@" alt="新建工作界面截图"></span><span class="cap"><i>01</i><b>新建工作</b><span>放大查看 ↗</span></span></button><button class="shot" data-desc="查看三个执行端和任务状态。灰色块遮住了具体用量。" aria-haspopup="dialog"><span class="frame"><img src="data:image/png;base64,@@board@@" alt="执行看板界面截图"></span><span class="cap"><i>02</i><b>执行看板</b><span>放大查看 ↗</span></span></button><button class="shot" data-desc="打开已交付网页，查看验收记录，或补充下一版要求。" aria-haspopup="dialog"><span class="frame"><img src="data:image/png;base64,@@detail@@" alt="工作详情界面截图"></span><span class="cap"><i>03</i><b>工作详情</b><span>放大查看 ↗</span></span></button><button class="shot" data-desc="核对公开标题和固定链接，按需复制、更新或撤回。" aria-haspopup="dialog"><span class="frame"><img src="data:image/png;base64,@@publish@@" alt="发布确认界面截图"></span><span class="cap"><i>04</i><b>发布确认</b><span>放大查看 ↗</span></span></button></div><p>截自 Shelby 桌面插件，示例为已公开的短视频研究项目。用量数据已遮挡。</p></div>
 <dialog id="viewer" class="viewer" aria-labelledby="shotName"><div class="row"><b id="shotName"></b><div class="tools"><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button><button id="zoom">原图</button><button id="exit">关闭</button></div></div><div class="viewport"><img id="large" alt=""></div><p id="desc"></p></dialog>
 @@MAIN@@
