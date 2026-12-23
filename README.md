@@ -36,7 +36,7 @@ Shelby Agent Console 1.0.0 · macOS · DeepSeek Harness 桌面插件 · MIT
 
 [交互版手册](https://shelby.dpdns.org/2a518e8bafa71c2d25c38435.html) · [MIT 许可](LICENSE)
 
-## 核心能力与典型场景 | 哪些工作值得交给调度台
+## 典型场景 | 哪些工作值得交给调度台
 
 目前，调度台主要面向两类工作场景。
 

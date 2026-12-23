@@ -73,7 +73,7 @@ management+='</div><div class="managerClose">'
 management+=''.join('<p>'+emphasis(v)+'</p>' for v in closing)
 management+=f'<p class="repoLink">开源地址 · <a href="{repo}" target="_blank" rel="noopener noreferrer">{repo[8:]} ↗</a></p></div>'
 page=(here/'layout.html').read_text().replace('@@INTRO@@',lead).replace('@@MANAGEMENT@@',management)
-sidebar='<aside aria-label="文章目录"><button id="tocBtn" aria-expanded="false" aria-controls="tocList">目录　<span>核心能力</span></button><div id="tocList"><b>阅读目录</b>'+''.join(nav)+'</div></aside>'
+sidebar='<aside aria-label="文章目录"><button id="tocBtn" aria-expanded="false" aria-controls="tocList">目录　<span>典型场景</span></button><div id="tocList"><b>阅读目录</b>'+''.join(nav)+'</div></aside>'
 page=page.replace('@@MAIN@@','<div class="manual">'+sidebar+'<div class="chapters">'+''.join(main)+'</div></div>')
 page=page.replace('@@FLOW@@',json.dumps(flow,ensure_ascii=False))
 assert '@@' not in page
