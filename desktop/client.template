@@ -1,0 +1,114 @@
+window.__ModuleLoader__.load({
+  id:'@dsh-local/poteto-agentctl',
+  factory(require){
+    const React=require('react'), h=React.createElement
+    const key='poteto-agentctl'
+    let pendingNeed=null
+    function mount(document,workspace,switchTo){
+      document.innerHTML=/*CONTENT*/
+      const switcher=window.document.createElement('div')
+      switcher.id='projectSwitcher'
+      switcher.innerHTML='<button id="projectToggle" aria-label="切换工作区" aria-expanded="false" aria-controls="projectPopup" disabled><span id="projectName">加载项目…</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div id="projectPopup" hidden><input type="search" id="projectQuery" aria-label="搜索项目" placeholder="搜索项目或路径"><div id="projectChoices"></div><p id="projectEmpty" hidden>未找到匹配的项目</p><div class="switchActions"><button id="projectAdd">＋ 添加项目</button><button id="projectOverview">跨项目工作 ↗</button></div></div>'
+      const label=document.getElementById('project')
+      label.hidden=true
+      label.after(switcher)
+      document.getElementById('refresh').setAttribute('aria-label','刷新数据')
+      document.getElementById('create').disabled=true
+      /*SCRIPT*/
+      if(pendingNeed?.workspace===workspace){
+        const id=pendingNeed.id
+        pendingNeed=null
+        showNeeds(id).catch(e=>notice(e.message,true))
+      }else showNeeds().catch(e=>{showBoard();notice(e.message,true)})
+      const toggle=$('projectToggle'), pop=$('projectPopup'), query=$('projectQuery')
+      const shortName=p=>p.name.includes('/')?(p.path.split('/').filter(Boolean).pop()||p.name):p.name
+      function closeProjects(restore=false){
+        pop.hidden=true
+        toggle.setAttribute('aria-expanded','false')
+        if(restore)toggle.focus()
+      }
+      function outside(e){if(!pop.hidden&&!e.composedPath().includes(switcher))closeProjects()}
+      window.document.addEventListener('pointerdown',outside,true)
+      switcher.onfocusout=e=>{if(e.relatedTarget&&!switcher.contains(e.relatedTarget))closeProjects()}
+      switcher.onkeydown=e=>{
+        if(e.key==='Escape'){closeProjects(true);return}
+        if(pop.hidden||!['ArrowDown','ArrowUp'].includes(e.key))return
+        const els=[query,...pop.querySelectorAll('button:not([hidden])')]
+        e.preventDefault()
+        els[(els.indexOf(e.target)+(e.key==='ArrowDown'?1:els.length-1))%els.length].focus()
+      }
+      toggle.onclick=()=>{
+        if(!pop.hidden)return closeProjects()
+        pop.hidden=false
+        toggle.setAttribute('aria-expanded','true')
+        query.value=''
+        query.oninput()
+        query.focus()
+      }
+      query.oninput=()=>{
+        const term=query.value.trim().toLowerCase()
+        let count=0
+        for(const row of $('projectChoices').children){
+          row.hidden=!row.title.toLowerCase().includes(term)&&!row.textContent.toLowerCase().includes(term)
+          if(!row.hidden)count++
+        }
+        $('projectEmpty').hidden=count!==0
+      }
+      query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('projectChoices').querySelector('button:not([hidden])')?.click()}
+      api('projects').then(({projects})=>{
+        const current=projects.find(p=>p.key===workspace)
+        $('projectName').textContent=current?shortName(current):'选择项目'
+        toggle.title=current?.path||''
+        if(current)toggle.setAttribute('aria-description',shortName(current))
+        toggle.dataset.workspace=workspace
+        const ordered=projects.slice().sort((a,b)=>Number(b===current)-Number(a===current))
+        $('projectChoices').innerHTML=ordered.map(p=>{
+          const dirs=p.path.split('/').filter(Boolean).slice(0,-1)
+          let depth=dirs.at(-1)===shortName(p)?2:1
+          const peers=projects.filter(q=>q!==p&&shortName(q)===shortName(p))
+          while(depth<dirs.length&&peers.some(q=>q.path.split('/').filter(Boolean).slice(-depth-1,-1).join('/')===dirs.slice(-depth).join('/')))depth++
+          return '<button data-project="'+esc(p.key)+'" title="'+esc(p.path)+'"'+(p===current?' aria-current="true"':'')+'><span><b>'+esc(shortName(p))+'</b>'+(peers.length?'<small>'+esc(dirs.slice(-depth).join(' / '))+'</small>':'')+'</span>'+(p===current?'✓':'')+'</button>'
+        }).join('')
+        toggle.disabled=false
+      }).catch(e=>notice(e.message,true))
+      pop.onclick=async e=>{
+        const b=e.target.closest('button')
+        if(!b)return
+        closeProjects(true)
+        toggle.disabled=true
+        try{
+          if(b.id==='projectOverview')return $('needAll').click()
+          const next=b.id==='projectAdd'?(await api('choose')).selected:b.dataset.project
+          if(next&&next!==workspace)switchTo(next)
+        }catch(e){notice(e.message,true)}
+        finally{toggle.disabled=false}
+      }
+      return ()=>{window.document.removeEventListener("pointerdown",outside,true);quotaObserver.disconnect();window.removeEventListener("message",gameMessage);clearInterval(poll);clearTimeout(timer);window.removeEventListener('resize',draw)}
+    }
+    function Panel(){
+      const [workspace,switchTo]=React.useState('default')
+      return h(Workspace,{key:workspace,workspace,switchTo})
+    }
+    function Workspace({workspace,switchTo}){
+      const ref=React.useRef(null)
+      React.useEffect(()=>{
+        const el=ref.current
+        const root=el.shadowRoot||el.attachShadow({mode:'open'})
+        const dispose=mount(root,workspace,switchTo)
+        return ()=>{dispose();root.replaceChildren()}
+      },[])
+      return h('div',{ref,style:{height:'100%',minHeight:0,width:'100%',overflow:'auto',colorScheme:'light'}})
+    }
+    function apply(ctx){
+      ctx.effect(()=>ctx.locale.register('potetoAgentCtl',{zh:{navTitle:'Agent 调度台'},en:{navTitle:'Agent Console'}}),'poteto locale')
+      const t=ctx.locale.bind('potetoAgentCtl')
+      ctx.slots.inject('main',()=>ctx.slots.register({name:'main',key,locale:'potetoAgentCtl'},Panel))
+      ctx.slots.inject('sidebar.panellist',()=>ctx.slots.register({
+        name:'sidebar.panellist',id:key,order:41,label:()=>t('navTitle'),locale:'potetoAgentCtl'
+      },({size})=>h('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8},
+        h('rect',{x:3,y:4,width:18,height:16,rx:3}),h('path',{d:'M9 4v16M15 4v16M3 10h6m6 4h6'}))))
+      ctx.effect(()=>()=>{if(ctx.layout.panelInfo?.getSnapshot?.().activePanelId===key)ctx.layout.selectPanel(null)},'poteto leave')
+    }
+    return {inject:['slots','layout','locale'],apply}
+  }
+})

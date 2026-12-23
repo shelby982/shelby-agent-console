@@ -1,0 +1,13 @@
+.DS_Store
+.env*
+*.pem
+*.key
+__pycache__/
+*.pyc
+node_modules/
+.agentctl/
+dist/
+desktop/python-path
+desktop/client.js
+publish.json
+wechat-publisher.yaml

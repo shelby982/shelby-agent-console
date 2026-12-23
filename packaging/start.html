@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shelby · 使用指南</title>
+<style>body{background:#f7f5ed;color:#193b35;margin:6vh auto;padding:0 6%;max-width:820px;font:16px/1.85 system-ui}header{border-bottom:1px solid #9baa98;display:flex;justify-content:space-between;align-items:center}b{font:italic bold 32px Georgia}em,small{color:#b64222}h1{font:700 clamp(34px,5vw,56px) "Songti SC",serif;margin:50px 0 10px}h2{margin-top:36px;font-size:22px}article{background:#e6ece3;border-radius:14px;padding:20px 26px}code{overflow-wrap:anywhere}a{color:#12695d}li{padding:4px}footer{margin:48px 0;border-top:1px solid #9baa98;padding-top:18px}</style>
+<header><b>shelby<em>.</em></b><small>MAC　/　DSH 插件　·　1.0.0</small></header>
+<h1>从第一份任务开始。</h1><p>在 DeepSeek Harness 中管理需求、分解任务、调度执行、检查版本和交付成果。每个项目单独保存工作记录。</p>
+<h2>01　安装调度台</h2>
+<ol><li>准备 macOS、已初始化的 DeepSeek Harness 桌面版与 <a href="https://www.python.org/downloads/macos/">Python 3.10+</a>。先登录自己的账号，完全退出 DSH，确认没有执行中的任务。</li>
+<li>解压整个文件夹。双击「01 安装或升级.command」。成功后重新打开 DSH，从侧栏或「更多」进入 Agent 调度台。可用「02 环境检查.command」核对依赖和注册状态。</li>
+<li>本包未签名。只运行来源可信且校验通过的包。遇到系统拦截请先核对来源和校验值，不要关闭系统安全保护。</li></ol>
+<h2>02　试一次只读任务</h2>
+<p>打开默认项目 Shelby Workspace，或从左上角添加可信的项目文件夹。在需求入口粘贴下方示例，检查目标、交付物和验收标准，确认执行前再选择模型。</p>
+<article>请为个人知识网站设计首页，给出三个栏目、每个栏目的用途和一条示例标题。仅在回复中输出中文表格，不修改文件，不联网。验收要求为三行内容，栏目用途各不相同。</article>
+<p>执行后查看任务进度、验收记录和成果。模型请求可能把任务及相关文件发往所选服务并产生费用。先用非敏感资料试运行。写入任务可能需要第二个模型交叉审查和项目验收配置。</p>
+<h2>03　按需补齐能力</h2>
+<ul><li>DeepSeek 需要支持 headless 的 DSH CLI 及本人凭据。Codex 任务需要本人已登录的 codex 命令行。豆包桌面交接需要相应客户端和本机授权。</li><li>网页自动验收需 Node.js 20+ 和 Chrome。包内附 Playwright Core，许可及第三方声明在 app/runner/node_modules/playwright-core。</li><li>个人网站与公众号默认未连接。若要启用，需自行配置站点发布后端和本机 wechat-publisher 技能、账号与权限。本包不含任何账号或额度。</li></ul>
+<h2>04　升级、卸载与数据</h2>
+<p>重复安装会保留上一版程序。若存在其他来源的同名插件，安装器会停止，请先通过原安装方式注销。关闭 DSH 后双击「03 卸载.command」注销插件，工作区和历史会保留。</p>
+<p>程序位于 <code>~/Library/Application Support/Shelby Console/app</code>，默认项目位于 <code>~/Shelby Workspace</code>。备份项目时保留隐藏的 <code>.agentctl</code> 目录和交付物。请勿将程序目录选为项目。</p>
+<footer>Shelby　·　本地工作台　/　使用指南</footer></html>

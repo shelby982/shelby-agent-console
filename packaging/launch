@@ -1,0 +1,12 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h}"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+for py in /Library/Frameworks/Python.framework/Versions/Current/bin/python3 /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
+  if [[ -x "$py" ]] && "$py" -I -c 'import sys;sys.exit(sys.version_info<(3,10))' 2>/dev/null; then
+    "$py" -I setup.py MODE
+    exit 0
+  fi
+done
+echo "需要 Python 3.10 或更新版本。请从 https://www.python.org/downloads/macos/ 安装后重试。"
+exit 1

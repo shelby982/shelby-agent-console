@@ -1,0 +1,17 @@
+import {readFileSync,writeFileSync} from 'node:fs'
+const get=p=>readFileSync(new URL(p,import.meta.url),'utf8')
+const css=get('../board/style.css').replace('body{',':host{display:block;height:100%;min-height:0;overflow:auto;')
+const html='<style>'+css+get('./navigation.css')+'</style>'+get('../board/index.html').split('<body>')[1].split('</body>')[0]
+const js=get('../board/app.js')
+  .replace(/const key=location[\s\S]*?const esc=/, 'const esc=')
+  .replace('function render(){','function render(){paintWork();syncWork().catch(e=>notice(e.message,true));')
+  .replace('function selectPlan(id){','function selectPlan(id){showBoard();')
+  .replace('document.body.append(n)','document.append(n)')
+  .replace("fetch('/api',","fetch('api/poteto.agentctl',")
+  .replace("Authorization:'Bearer '+key","'X-Poteto-Client':'desktop-v1'")
+  .replace('JSON.stringify({action,...data})','JSON.stringify({action,...data,workspace})')
+  .replace("const projectName=result.root.split('/').pop()", "const projectName=result.root.split('/').pop(); $('create').disabled=false")
+  .replace('if(!res.ok)','if(!res.ok||result.error)')
+  .replace('setInterval(()=>{if(!document.hidden)refresh()},2500)', 'const poll=setInterval(()=>{if(!window.document.hidden)refresh()},2500)')
+const out=get('./client.template').replace('/*CONTENT*/',()=>JSON.stringify(html)).replace('/*SCRIPT*/',()=>js+'\n'+get('./scheduler.js')+'\n'+get('./evidence.js')+'\n'+get('./deliveries.js')+'\n'+get('./work.js')+'\n'+get('./needs.js')+'\n'+get('./library.js'))
+writeFileSync(new URL('./client.js',import.meta.url),out)
