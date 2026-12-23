@@ -16,6 +16,17 @@ def inline(text):
 def emphasis(value):
     return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',inline(value))
 
+def table(block):
+    cells_html=[]
+    rows=[[inline(c.strip()) for c in row.strip('|').split('|')] for row in block.splitlines()]
+    assert len(rows)>2 and all(len(row)==len(rows[0]) for row in rows)
+    cells_html.append('<table><thead><tr>'+''.join(f'<th scope="col">{c}</th>' for c in rows[0])+'</tr></thead><tbody>')
+    for row in rows[2:]:
+        cells=''.join(f'<td data-col="{rows[0][i]}">{c}</td>' for i,c in enumerate(row))
+        cells_html.append('<tr>'+cells+'</tr>')
+    cells_html.append('</tbody></table>')
+    return ''.join(cells_html)
+
 for num,(key,section) in enumerate(zip(ids,sections),1):
     header,*blocks=section.strip().split('\n\n')
     label,title=header.split(' | ')
@@ -32,20 +43,25 @@ for num,(key,section) in enumerate(zip(ids,sections),1):
     first=True
     for block in parts:
         if block.startswith('| '):
-            rows=[[inline(c.strip()) for c in row.strip('|').split('|')] for row in block.splitlines()]
-            assert len(rows)>2 and all(len(row)==len(rows[0]) for row in rows)
-            main.append('<table><thead><tr>'+''.join(f'<th scope="col">{c}</th>' for c in rows[0])+'</tr></thead><tbody>')
-            for row in rows[2:]:
-                cells=''.join(f'<td data-col="{rows[0][i]}">{c}</td>' for i,c in enumerate(row))
-                main.append('<tr>'+cells+'</tr>')
-            main.append('</tbody></table>')
+            main.append(table(block))
         elif block.startswith('#### '):
             q=inline(block[5:])
-            answer=inline(next(parts))
             if key=='how':
                 if not flow:main.append((here/'map.html').read_text())
-                flow.append([*q.split(' | '),answer])
+                mechanism,example=next(parts),next(parts)
+                assert example.startswith('**案例演示**')
+                body='<p>'+inline(mechanism)+'</p><p>'+emphasis(example)+'</p>'
+                result=next(parts)
+                if result.startswith('- '):
+                    body+='<ul>'+''.join('<li>'+inline(line[2:])+'</li>' for line in result.splitlines())+'</ul>'
+                    result=next(parts)
+                elif result.startswith('| '):
+                    body+=table(result)
+                    result=next(parts)
+                assert result.startswith('**阶段成果**')
+                flow.append([*q.split(' | '),body+'<p class="outcome">'+emphasis(result)+'</p>'])
             else:
+                answer=inline(next(parts))
                 opened=' open' if first else ''
                 main.append(f'<details{opened}><summary>{q}</summary><p>{answer}</p></details>')
                 first=False

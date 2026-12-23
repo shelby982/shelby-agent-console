@@ -82,7 +82,16 @@ section{padding:28px 0}
 .managerClose p:nth-child(4){font:700 22px/1.6 "Songti SC",serif;margin:18px 0 6px;color:#14383b}
 .managerClose .repoLink{font-size:14px;overflow-wrap:anywhere}
 @media(max-width:760px){.managerGrid{grid-template-columns:1fr;gap:18px}.managerGrid h3{font-size:17px}.managerClose p:nth-child(2){font-size:14px;padding:12px 6px;word-break:keep-all}}
-#idea .cols article p+p{margin-top:9px}#idea .cols strong{color:#12584a}</style></head><body id="top">
+#idea .cols article p+p{margin-top:9px}#idea .cols strong{color:#12584a}.map ul{padding-left:1.3em;line-height:1.75}
+.map li+li{margin-top:6px}
+.map .outcome{border-top:1px solid #648087;padding-top:16px;margin-bottom:0}
+@media screen{
+.map strong,.map li::marker{color:#ffccab}
+.map table{color:#142f38;background:#f5f8f6;border-radius:8px}
+@media(max-width:730px){.map table{background:transparent}.map tr{background:#f5f8f6}}
+}
+@media print{.map h3{break-after:avoid}.map tr,.map li{break-inside:avoid}}
+</style></head><body id="top">
 <main><div class="hero"><div><small>SHELBY　/　1.0.0　·　MIT</small>
 <h1><span>DSH Agent</span>调度台</h1>
 @@INTRO@@</div>
@@ -97,8 +106,8 @@ section{padding:28px 0}
 <script>
 const flow=@@FLOW@@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-function display(i){$('#explain').innerHTML='<h3>'+flow[i][1]+'</h3><p>'+flow[i][2]+'</p>';all('#rail button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
-flow.forEach(([label,title,body],i)=>{const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+label;b.onclick=()=>display(i);$('#rail').append(b);$('#printFlow').insertAdjacentHTML('beforeend','<h3>'+title+'</h3><p>'+body+'</p>')});display(0)
+function display(i){$('#explain').innerHTML='<h3>'+flow[i][1]+'</h3>'+flow[i][2];all('#rail button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+flow.forEach(([label,title,body],i)=>{const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+label;b.onclick=()=>display(i);$('#rail').append(b);$('#printFlow').insertAdjacentHTML('beforeend','<h3>'+label+' · '+title+'</h3>'+body)});display(0)
 const toc=$('#tocBtn')
 const closeMenu=()=>toc.setAttribute('aria-expanded','false')
 toc.onclick=()=>toc.setAttribute('aria-expanded',String(toc.getAttribute('aria-expanded')!=='true'))
