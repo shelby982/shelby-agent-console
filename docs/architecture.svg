@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 944" width="960" height="944" role="img" aria-labelledby="title desc">
+<title id="title">Shelby 系统架构</title>
+<desc id="desc">桌面、对话、命令行和定时服务接入本地 agentctl。任务按权限派给三个执行端，复核失败返回调度，成果留在项目内，可另行发布。右侧是本机配置及项目记录。</desc>
+<defs>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#39746c"/></marker>
+ <marker id="back" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b94d24"/></marker>
+ <style>
+ text{font:17px "PingFang SC","Microsoft YaHei",sans-serif;fill:#254b50;text-anchor:middle}
+ .h{font-weight:650;font-size:20px;fill:#12343f}.w{fill:white}.tag{fill:#a33c1c;font-weight:600}.mono{font:16px monospace}
+ .box{fill:white;stroke:#b4cac4}.line,.return{fill:none;stroke:#39746c;stroke-width:2;marker-end:url(#arrow)}
+ .return{stroke:#b94d24;marker-end:url(#back)}.rule{stroke:#aac4bb}
+ </style>
+</defs>
+<rect width="960" height="944" rx="18" fill="#edf3ef"/>
+<text class="h" x="374" y="39">任务如何流转</text><text class="h" x="822" y="39">本机状态与配置</text>
+<g class="box">
+ <rect x="70" y="60" width="226" height="92" rx="10"/><rect x="306" y="60" width="180" height="92" rx="10"/><rect x="496" y="60" width="182" height="92" rx="10"/>
+</g>
+<text class="h" x="183" y="94">DSH 桌面插件</text><text x="183" y="128">桥接程序定位工作区</text>
+<text class="h" x="396" y="94">对话 / 命令行</text><text x="396" y="128">当前或指定目录</text>
+<text class="h" x="587" y="94">后台定时服务</text><text x="587" y="128">检查项目策略</text>
+<path class="line" d="M183 152V186"/><path class="line" d="M396 152V186"/><path class="line" d="M587 152V186"/>
+<rect x="70" y="188" width="608" height="136" rx="12" fill="#103441"/>
+<text class="h w" x="374" y="224">agentctl　本地调度核心</text>
+<path stroke="#547179" d="M94 242H654M272 256V307M478 256V307"/>
+<text class="w" x="171" y="270">规划与分工</text><text class="w" x="171" y="298">拆解任务 · 选端</text>
+<text class="w" x="375" y="270">任务队列</text><text class="w" x="375" y="298">依赖 · 状态 · 锁</text>
+<text class="w" x="578" y="270">派发前检查</text><text class="w" x="578" y="298">权限 · 额度</text>
+<path class="line" d="M374 324V374"/><text x="291" y="355">按任务派发</text>
+<rect class="box" x="70" y="376" width="608" height="100" rx="10"/>
+<path class="rule" d="M272 392V460M478 392V460"/>
+<text class="h" x="171" y="415">DeepSeek</text><text x="171" y="448">DSH CLI</text>
+<text class="h" x="375" y="415">Codex</text><text x="375" y="448">Codex CLI</text>
+<text class="h" x="578" y="415">豆包 · 只读</text><text x="578" y="448">客户端 / 人工交接</text>
+<path class="line" d="M374 476V512"/>
+<rect x="70" y="514" width="608" height="132" rx="10" fill="#daebe4"/>
+<text class="h" x="374" y="550">验证与独立复核</text>
+<text x="374" y="587">只读任务　检查交付内容和依据</text>
+<text x="374" y="619">受管写入　副本验证 → 交叉复核 → 合入 → 集成回归</text>
+<path class="return" d="M70 580H29V254H68"/>
+<rect x="13" y="361" width="32" height="112" rx="8" fill="#fff1e6"/>
+<text class="tag" x="29" y="385">退<tspan x="29" dy="24">回</tspan><tspan x="29" dy="24">修</tspan><tspan x="29" dy="24">订</tspan></text>
+<path class="line" d="M374 646V685"/>
+<rect class="box" x="70" y="687" width="608" height="91" rx="10"/>
+<text class="h" x="374" y="723">项目成果与业务验收</text><text x="374" y="755">管理者查看当前版本、交付凭据与复核意见</text>
+<path class="line" stroke-dasharray="5 4" d="M374 778V829"/>
+<text class="tag" x="267" y="809">另行发起发布</text>
+<rect x="70" y="831" width="608" height="85" rx="10" fill="#fff1e6"/>
+<text class="h" x="374" y="864">可选发布渠道</text><text x="374" y="894">个人网站　/　微信公众号（默认草稿）</text>
+<rect x="708" y="60" width="228" height="264" rx="10" fill="#e0e9e5"/>
+<text class="h" x="822" y="102">用户级配置</text><text class="mono" x="822" y="139">~/.config/agentctl</text>
+<path class="rule" d="M726 163H918"/>
+<text x="822" y="200">工作区登记表</text><text x="822" y="241">跨项目资源策略</text><text x="822" y="282">发布渠道配置</text>
+<rect x="708" y="376" width="228" height="402" rx="10" fill="#e0e9e5"/>
+<text class="h" x="822" y="416">项目级记录</text><text class="mono" x="822" y="451">.agentctl/</text>
+<path class="rule" d="M726 476H918"/>
+<text x="822" y="515">需求与修订</text><text class="mono" x="822" y="543">needs.json</text>
+<text x="822" y="590">任务与依赖</text><text class="mono" x="822" y="618">tasks.json</text>
+<text x="822" y="663">运行与验证证据</text><text class="mono" x="822" y="691">runs/ · evidence/</text>
+<text x="822" y="743">交付回执与锁文件</text>
+<path class="line" d="M720 854H756"/><text x="843" y="860">任务主路径</text>
+<path class="line" stroke-dasharray="5 4" d="M720 894H756"/><text x="843" y="900">可选操作</text>
+</svg>

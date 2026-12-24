@@ -91,6 +91,12 @@ section{padding:28px 0}
 @media(max-width:730px){.map table{background:transparent}.map tr{background:#f5f8f6}}
 }
 @media print{.map h3{break-after:avoid}.map tr,.map li{break-inside:avoid}}
+.architecture{margin:24px 0}
+.architecture div{overflow:auto;border-radius:14px}
+.architecture img{display:block;width:100%;cursor:zoom-in}
+.architecture button{display:block;margin:0 0 10px auto;color:#225f55;font-weight:650}
+.architecture button[aria-expanded=true]+div img{min-width:1050px;cursor:zoom-out}
+@media print{.architecture button{display:none}.architecture img{min-width:0!important}.architecture{break-inside:avoid}}
 </style></head><body id="top">
 <main><div class="hero"><div><small>SHELBY　/　1.0.0　·　MIT</small>
 <h1><span>DSH Agent</span>调度台</h1>
@@ -108,6 +114,11 @@ const flow=@@FLOW@@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 function display(i){$('#explain').innerHTML='<h3>'+flow[i][1]+'</h3>'+flow[i][2];all('#rail button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 flow.forEach(([label,title,body],i)=>{const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+label;b.onclick=()=>display(i);$('#rail').append(b);$('#printFlow').insertAdjacentHTML('beforeend','<h3>'+label+' · '+title+'</h3>'+body)});display(0)
+const zoom=$('.architecture button')
+zoom.onclick=()=>{const open=zoom.getAttribute('aria-expanded')!=='true'
+ zoom.setAttribute('aria-expanded',String(open))
+ zoom.textContent=open?'还原架构图':'放大架构图'}
+$('.architecture img').onclick=()=>zoom.click()
 const toc=$('#tocBtn')
 const closeMenu=()=>toc.setAttribute('aria-expanded','false')
 toc.onclick=()=>toc.setAttribute('aria-expanded',String(toc.getAttribute('aria-expanded')!=='true'))

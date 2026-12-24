@@ -42,7 +42,10 @@ for num,(key,section) in enumerate(zip(ids,sections),1):
     parts=iter(blocks)
     first=True
     for block in parts:
-        if block.startswith('| '):
+        if key=='arch' and block=='![Shelby 系统架构图](docs/architecture.svg)':
+            svg=base64.b64encode((here/'architecture.svg').read_bytes()).decode()
+            main.append(f'<figure class="architecture"><button type="button" aria-expanded="false">放大架构图</button><div tabindex="0" aria-label="系统架构图，可滚动查看"><img alt="Shelby 系统架构图" src="data:image/svg+xml;base64,{svg}"></div></figure>')
+        elif block.startswith('| '):
             main.append(table(block))
         elif block.startswith('#### '):
             q=inline(block[5:])
@@ -73,7 +76,7 @@ for num,(key,section) in enumerate(zip(ids,sections),1):
             code=html.escape('\n'.join(block.splitlines()[1:-1]))
             main.append('<pre>'+code+'</pre>')
         else:
-            main.append('<p>'+inline(block)+'</p>')
+            main.append('<p>'+emphasis(block)+'</p>')
     main.append('</section>')
 assert len(flow)==6
 overview,links=intro.split('开源地址 · ',1)
