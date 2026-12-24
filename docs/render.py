@@ -42,9 +42,12 @@ for num,(key,section) in enumerate(zip(ids,sections),1):
     parts=iter(blocks)
     first=True
     for block in parts:
-        if key=='arch' and block=='![Shelby 系统架构图](docs/architecture.svg)':
-            svg=base64.b64encode((here/'architecture.svg').read_bytes()).decode()
-            main.append(f'<figure class="architecture"><button type="button" aria-expanded="false">放大架构图</button><div tabindex="0" aria-label="系统架构图，可滚动查看"><img alt="Shelby 系统架构图" src="data:image/svg+xml;base64,{svg}"></div></figure>')
+        diagram=re.fullmatch(r'!\[(.+?)\]\(docs/(architecture|workflow)\.svg\)',block)
+        if key=='arch' and diagram:
+            alt,name=diagram.groups()
+            svg=base64.b64encode((here/(name+'.svg')).read_bytes()).decode()
+            label='架构图' if name=='architecture' else '流程图'
+            main.append(f'<figure class="architecture"><button type="button" data-label="{label}" aria-expanded="false">放大{label}</button><div tabindex="0" aria-label="{label}，可滚动查看"><img alt="{inline(alt)}" src="data:image/svg+xml;base64,{svg}"></div></figure>')
         elif block.startswith('| '):
             main.append(table(block))
         elif block.startswith('#### '):

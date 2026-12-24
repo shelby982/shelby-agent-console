@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200" role="img" aria-labelledby="title desc">
+<title id="title">Shelby 任务执行与交付流程</title>
+<desc id="desc">需求确认后按依赖和资源派发，分为只读与受管写入。复核退回可修订，写入还需合入回归。全部必要任务通过后交由管理者验收，按需发布。</desc>
+<defs>
+<marker id="go" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#317467"/></marker>
+<marker id="retry" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b44721"/></marker>
+<style>
+text{font:18px "PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#24494f}
+.h{font-weight:650;font-size:21px;fill:#103441}.light{fill:white}.note{fill:#a6401c;font-size:17px}.label{font-weight:600;fill:#246958}
+</style></defs>
+<rect width="960" height="1200" rx="18" fill="#eff4f0"/>
+<rect x="237" y="26" width="486" height="82" rx="12" fill="#103441" stroke="#bad0c7"/>
+<text x="480" y="58" class="h light">01　提交需求 · 确认计划</text>
+<text x="480" y="87" class="light">明确交付物、任务依赖、权限与预算</text>
+<path d="M480 108V151" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="265" y="153" width="430" height="82" rx="12" fill="#d8ebe3" stroke="#bad0c7"/>
+<text x="480" y="185" class="h">02　调度器检查待执行任务</text>
+<text x="480" y="214" class="">依赖已满足，执行端与额度可用？</text>
+<path d="M695 194H737" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
+<rect x="740" y="153" width="176" height="82" rx="12" fill="#fff0e4" stroke="#bad0c7"/>
+<text x="828" y="185" class="h">暂缓派发</text>
+<text x="828" y="214" class="">补齐条件后重查</text>
+<path d="M828 153V126H598V151" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
+<path d="M480 235V279" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<text x="530" y="264" class="label">就绪</text>
+<rect x="265" y="281" width="430" height="58" rx="12" fill="#ffffff" stroke="#bad0c7"/>
+<text x="480" y="317" class="h">03　按计划派发，区分写入权限</text>
+<path d="M480 339V363H283V403" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M480 363H677V403" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="113" y="405" width="340" height="82" rx="12" fill="#ffffff" stroke="#bad0c7"/>
+<text x="283" y="437" class="h">只读任务</text>
+<text x="283" y="466" class="">生成分析、文案或研究结果</text>
+<rect x="507" y="405" width="340" height="82" rx="12" fill="#ffffff" stroke="#bad0c7"/>
+<text x="677" y="437" class="h">受管写入</text>
+<text x="677" y="466" class="">在隔离副本中修改并运行验证</text>
+<path d="M283 487V532" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M677 487V532" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="113" y="534" width="340" height="82" rx="12" fill="#d8ebe3" stroke="#bad0c7"/>
+<text x="283" y="566" class="h">独立复核</text>
+<text x="283" y="595" class="">对照验收要求、来源和结论</text>
+<rect x="507" y="534" width="340" height="82" rx="12" fill="#d8ebe3" stroke="#bad0c7"/>
+<text x="677" y="566" class="h">交叉复核</text>
+<text x="677" y="595" class="">检查待审副本、变更与测试证据</text>
+<path d="M113 575H61V446H111" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
+<path d="M847 575H899V446H849" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
+<rect x="15" y="493" width="92" height="34" rx="8" fill="#fff0e4"/>
+<text x="61" y="516" class="note">退回修订</text>
+<rect x="853" y="493" width="92" height="34" rx="8" fill="#fff0e4"/>
+<text x="899" y="516" class="note">退回修订</text>
+<path d="M677 616V654" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="507" y="656" width="340" height="82" rx="12" fill="#ffffff" stroke="#bad0c7"/>
+<text x="677" y="688" class="h">核对基线 · 合入 · 回归</text>
+<text x="677" y="717" class="">基线变化或回归失败时暂停</text>
+<path d="M283 616V779" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M677 738V779" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<text x="359" y="704" class="label">只读复核通过</text>
+<text x="727" y="766" class="label">通过</text>
+<rect x="139" y="781" width="682" height="82" rx="12" fill="#d8ebe3" stroke="#bad0c7"/>
+<text x="480" y="813" class="h">04　记录结果与验收证据</text>
+<text x="480" y="842" class="">必要任务是否都已完成？</text>
+<path d="M139 822H21V194H263" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<text x="123" y="174" class="label">还有任务，继续调度</text>
+<path d="M480 863V909" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<text x="534" y="894" class="label">已完成</text>
+<rect x="233" y="911" width="494" height="82" rx="12" fill="#103441" stroke="#bad0c7"/>
+<text x="480" y="943" class="h light">05　管理者验收当前版本</text>
+<text x="480" y="972" class="light">对照交付清单、成果与复验记录</text>
+<path d="M727 952H953V70H725" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
+<text x="826" y="937" class="note">需求变更，重新规划</text>
+<path d="M480 993V1030H267V1071" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M480 1030H693V1071" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
+<text x="480" y="1062" class="label">验收通过</text>
+<rect x="76" y="1073" width="382" height="90" rx="12" fill="#ffffff" stroke="#bad0c7"/>
+<text x="267" y="1105" class="h">本地留存</text>
+<text x="267" y="1134" class="">保留成果、版本与验收记录</text>
+<rect x="502" y="1073" width="382" height="90" rx="12" fill="#fff0e4" stroke="#bad0c7"/>
+<text x="693" y="1105" class="h">另行确认发布</text>
+<text x="693" y="1134" class="">核对文件摘要与渠道，提交网站或微信</text>
+</svg>

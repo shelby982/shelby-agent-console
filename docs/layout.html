@@ -114,11 +114,13 @@ const flow=@@FLOW@@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 function display(i){$('#explain').innerHTML='<h3>'+flow[i][1]+'</h3>'+flow[i][2];all('#rail button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 flow.forEach(([label,title,body],i)=>{const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+label;b.onclick=()=>display(i);$('#rail').append(b);$('#printFlow').insertAdjacentHTML('beforeend','<h3>'+label+' · '+title+'</h3>'+body)});display(0)
-const zoom=$('.architecture button')
+all('.architecture').forEach(figure=>{
+const zoom=figure.querySelector('button')
 zoom.onclick=()=>{const open=zoom.getAttribute('aria-expanded')!=='true'
  zoom.setAttribute('aria-expanded',String(open))
- zoom.textContent=open?'还原架构图':'放大架构图'}
-$('.architecture img').onclick=()=>zoom.click()
+ zoom.textContent=(open?'还原':'放大')+zoom.dataset.label}
+figure.querySelector('img').onclick=()=>zoom.click()
+})
 const toc=$('#tocBtn')
 const closeMenu=()=>toc.setAttribute('aria-expanded','false')
 toc.onclick=()=>toc.setAttribute('aria-expanded',String(toc.getAttribute('aria-expanded')!=='true'))
