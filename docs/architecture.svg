@@ -42,9 +42,9 @@
 <text class="tag" x="29" y="385">退<tspan x="29" dy="24">回</tspan><tspan x="29" dy="24">修</tspan><tspan x="29" dy="24">订</tspan></text>
 <path class="line" d="M374 646V685"/>
 <rect class="box" x="70" y="687" width="608" height="91" rx="10"/>
-<text class="h" x="374" y="723">项目成果与业务验收</text><text x="374" y="755">管理者查看当前版本、交付凭据与复核意见</text>
+<text class="h" x="374" y="723">成果记录与版本管理</text><text x="374" y="755">管理者可查看交付凭据，单独进行业务签收</text>
 <path class="line" stroke-dasharray="5 4" d="M374 778V829"/>
-<text class="tag" x="267" y="809">另行发起发布</text>
+<text class="tag" x="267" y="809">核验后按需发布</text>
 <rect x="70" y="831" width="608" height="85" rx="10" fill="#fff1e6"/>
 <text class="h" x="374" y="864">可选发布渠道</text><text x="374" y="894">个人网站　/　微信公众号（默认草稿）</text>
 <rect x="708" y="60" width="228" height="264" rx="10" fill="#e0e9e5"/>

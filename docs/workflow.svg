@@ -1,79 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200" role="img" aria-labelledby="title desc">
-<title id="title">Shelby 任务执行与交付流程</title>
-<desc id="desc">需求确认后按依赖和资源派发，分为只读与受管写入。复核退回可修订，写入还需合入回归。全部必要任务通过后交由管理者验收，按需发布。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500" role="img" aria-labelledby="title desc">
+<title id="title">Shelby 系统运行流程</title>
+<desc id="desc">需求与计划确认后，调度器按依赖和资源派发。只读和写入分别复核，写入还要合入回归。计划交付检查与单项成果管理各自判断，业务签收和发布分别发起。右栏标出异常处理和返回位置。</desc>
 <defs>
-<marker id="go" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#317467"/></marker>
-<marker id="retry" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b44721"/></marker>
+<marker id="go" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#34756a"/></marker>
+<marker id="back" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b95226"/></marker>
 <style>
-text{font:18px "PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#24494f}
-.h{font-weight:650;font-size:21px;fill:#103441}.light{fill:white}.note{fill:#a6401c;font-size:17px}.label{font-weight:600;fill:#246958}
+text{font:19px "PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#24494f}
+.h{font-size:22px;font-weight:650;fill:#103441}.light{fill:white}.note{font-size:18px;fill:#a6401c;font-weight:600}.label{font-weight:650;fill:#216658}
 </style></defs>
-<rect width="960" height="1200" rx="18" fill="#eff4f0"/>
-<rect x="237" y="26" width="486" height="82" rx="12" fill="#103441" stroke="#bad0c7"/>
-<text x="480" y="58" class="h light">01　提交需求 · 确认计划</text>
-<text x="480" y="87" class="light">明确交付物、任务依赖、权限与预算</text>
-<path d="M480 108V151" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<rect x="265" y="153" width="430" height="82" rx="12" fill="#d8ebe3" stroke="#bad0c7"/>
-<text x="480" y="185" class="h">02　调度器检查待执行任务</text>
-<text x="480" y="214" class="">依赖已满足，执行端与额度可用？</text>
-<path d="M695 194H737" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
-<rect x="740" y="153" width="176" height="82" rx="12" fill="#fff0e4" stroke="#bad0c7"/>
-<text x="828" y="185" class="h">暂缓派发</text>
-<text x="828" y="214" class="">补齐条件后重查</text>
-<path d="M828 153V126H598V151" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
-<path d="M480 235V279" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<text x="530" y="264" class="label">就绪</text>
-<rect x="265" y="281" width="430" height="58" rx="12" fill="#ffffff" stroke="#bad0c7"/>
-<text x="480" y="317" class="h">03　按计划派发，区分写入权限</text>
-<path d="M480 339V363H283V403" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<path d="M480 363H677V403" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<rect x="113" y="405" width="340" height="82" rx="12" fill="#ffffff" stroke="#bad0c7"/>
-<text x="283" y="437" class="h">只读任务</text>
-<text x="283" y="466" class="">生成分析、文案或研究结果</text>
-<rect x="507" y="405" width="340" height="82" rx="12" fill="#ffffff" stroke="#bad0c7"/>
-<text x="677" y="437" class="h">受管写入</text>
-<text x="677" y="466" class="">在隔离副本中修改并运行验证</text>
-<path d="M283 487V532" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<path d="M677 487V532" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<rect x="113" y="534" width="340" height="82" rx="12" fill="#d8ebe3" stroke="#bad0c7"/>
-<text x="283" y="566" class="h">独立复核</text>
-<text x="283" y="595" class="">对照验收要求、来源和结论</text>
-<rect x="507" y="534" width="340" height="82" rx="12" fill="#d8ebe3" stroke="#bad0c7"/>
-<text x="677" y="566" class="h">交叉复核</text>
-<text x="677" y="595" class="">检查待审副本、变更与测试证据</text>
-<path d="M113 575H61V446H111" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
-<path d="M847 575H899V446H849" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
-<rect x="15" y="493" width="92" height="34" rx="8" fill="#fff0e4"/>
-<text x="61" y="516" class="note">退回修订</text>
-<rect x="853" y="493" width="92" height="34" rx="8" fill="#fff0e4"/>
-<text x="899" y="516" class="note">退回修订</text>
-<path d="M677 616V654" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<rect x="507" y="656" width="340" height="82" rx="12" fill="#ffffff" stroke="#bad0c7"/>
-<text x="677" y="688" class="h">核对基线 · 合入 · 回归</text>
-<text x="677" y="717" class="">基线变化或回归失败时暂停</text>
-<path d="M283 616V779" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<path d="M677 738V779" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<text x="359" y="704" class="label">只读复核通过</text>
-<text x="727" y="766" class="label">通过</text>
-<rect x="139" y="781" width="682" height="82" rx="12" fill="#d8ebe3" stroke="#bad0c7"/>
-<text x="480" y="813" class="h">04　记录结果与验收证据</text>
-<text x="480" y="842" class="">必要任务是否都已完成？</text>
-<path d="M139 822H21V194H263" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<text x="123" y="174" class="label">还有任务，继续调度</text>
-<path d="M480 863V909" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<text x="534" y="894" class="label">已完成</text>
-<rect x="233" y="911" width="494" height="82" rx="12" fill="#103441" stroke="#bad0c7"/>
-<text x="480" y="943" class="h light">05　管理者验收当前版本</text>
-<text x="480" y="972" class="light">对照交付清单、成果与复验记录</text>
-<path d="M727 952H953V70H725" fill="none" stroke="#b44721" stroke-width="2.3" marker-end="url(#retry)"/>
-<text x="826" y="937" class="note">需求变更，重新规划</text>
-<path d="M480 993V1030H267V1071" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<path d="M480 1030H693V1071" fill="none" stroke="#317467" stroke-width="2.3" marker-end="url(#go)"/>
-<text x="480" y="1062" class="label">验收通过</text>
-<rect x="76" y="1073" width="382" height="90" rx="12" fill="#ffffff" stroke="#bad0c7"/>
-<text x="267" y="1105" class="h">本地留存</text>
-<text x="267" y="1134" class="">保留成果、版本与验收记录</text>
-<rect x="502" y="1073" width="382" height="90" rx="12" fill="#fff0e4" stroke="#bad0c7"/>
-<text x="693" y="1105" class="h">另行确认发布</text>
-<text x="693" y="1134" class="">核对文件摘要与渠道，提交网站或微信</text>
+<rect width="1000" height="1500" rx="18" fill="#eef4f0"/>
+<text x="344" y="40" class="label">主流程　·　按计划推进</text>
+<text x="835" y="40" class="note">分支处理　·　编号指向返回步骤</text>
+<rect x="34" y="66" width="620" height="86" rx="12" fill="#103441" stroke="#c2d5cc"/>
+<text x="344" y="100.5" class="h light">01　需求管理</text>
+<text x="344" y="131.5" class="light">记录目标、交付范围、验收标准与需求版本</text>
+<path d="M654 109H696" fill="none" stroke="#b95226" stroke-width="2.3" marker-end="url(#back)"/>
+<rect x="698" y="66" width="274" height="86" rx="12" fill="#fff2e7" stroke="#c2d5cc"/>
+<text x="835" y="100.5" class="h">信息不足</text>
+<text x="835" y="131.5" class="">补充要求 → 01</text>
+<path d="M344 152V182" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="34" y="184" width="620" height="124" rx="12" fill="white" stroke="#c2d5cc"/>
+<text x="344" y="222.0" class="h">02　智能规划与人工确认</text>
+<text x="344" y="253.0" class="">拆解任务、建立依赖、建议执行端，确认后入队</text>
+<text x="344" y="284.0" class="">经济优先 / 效率优先 / 质量优先 / 无人值守</text>
+<path d="M654 246H696" fill="none" stroke="#b95226" stroke-width="2.3" marker-end="url(#back)"/>
+<rect x="698" y="184" width="274" height="124" rx="12" fill="#fff2e7" stroke="#c2d5cc"/>
+<text x="835" y="222.0" class="h">计划未确认</text>
+<text x="835" y="253.0" class="">调整分工或预算</text>
+<text x="835" y="284.0" class="">重新审阅 → 02</text>
+<path d="M344 308V338" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="34" y="340" width="620" height="124" rx="12" fill="#daeee5" stroke="#c2d5cc"/>
+<text x="344" y="378.0" class="h">03　调度器筛选就绪任务</text>
+<text x="344" y="409.0" class="">检查依赖、版本、暂停状态及资源限制</text>
+<text x="344" y="440.0" class="">复核优先，按并发上限派发，写入受项目锁约束</text>
+<path d="M654 402H696" fill="none" stroke="#b95226" stroke-width="2.3" marker-end="url(#back)"/>
+<rect x="698" y="340" width="274" height="124" rx="12" fill="#fff2e7" stroke="#c2d5cc"/>
+<text x="835" y="378.0" class="h">条件未满足</text>
+<text x="835" y="409.0" class="">等待依赖或处理额度限制</text>
+<text x="835" y="440.0" class="">条件恢复后重查 → 03</text>
+<path d="M344 464V494" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="34" y="496" width="620" height="114" rx="12" fill="white" stroke="#c2d5cc"/>
+<text x="344" y="529.0" class="h">04　多智能体执行</text>
+<text x="344" y="560.0" class="">DeepSeek 与 Codex 可执行只读或受管写入</text>
+<text x="344" y="591.0" class="">豆包仅处理只读任务，按项目设置交接</text>
+<path d="M654 553H696" fill="none" stroke="#b95226" stroke-width="2.3" marker-end="url(#back)"/>
+<rect x="698" y="496" width="274" height="114" rx="12" fill="#fff2e7" stroke="#c2d5cc"/>
+<text x="835" y="529.0" class="h">豆包人工交接</text>
+<text x="835" y="560.0" class="">等待人工回填结果</text>
+<text x="835" y="591.0" class="">回填后进入复核 → 05</text>
+<path d="M182 610V644" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M506 610V644" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="34" y="646" width="296" height="108" rx="12" fill="white" stroke="#c2d5cc"/>
+<text x="182" y="676.0" class="h">只读任务</text>
+<text x="182" y="707.0" class="">整理内容与原始依据</text>
+<text x="182" y="738.0" class="">提交结果</text>
+<rect x="358" y="646" width="296" height="108" rx="12" fill="white" stroke="#c2d5cc"/>
+<text x="506" y="676.0" class="h">受管写入</text>
+<text x="506" y="707.0" class="">在隔离副本中修改</text>
+<text x="506" y="738.0" class="">按验收配置验证</text>
+<path d="M182 754V788" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M506 754V788" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="34" y="790" width="620" height="100" rx="12" fill="#daeee5" stroke="#c2d5cc"/>
+<text x="344" y="831.5" class="h">05　任务级复核</text>
+<text x="344" y="862.5" class="">独立检查交付证据，写入还需审查副本变更</text>
+<path d="M654 840H696" fill="none" stroke="#b95226" stroke-width="2.3" marker-end="url(#back)"/>
+<rect x="698" y="780" width="274" height="120" rx="12" fill="#fff2e7" stroke="#c2d5cc"/>
+<text x="835" y="816.0" class="h">复核退回或发现缺陷</text>
+<text x="835" y="847.0" class="">仍可返工 → 03 重新派发</text>
+<text x="835" y="878.0" class="">超出上限 → 阻塞处理</text>
+<rect x="698" y="642" width="274" height="112" rx="12" fill="#fff2e7" stroke="#c2d5cc"/>
+<text x="835" y="674.0" class="h">任一任务失败或阻塞</text>
+<text x="835" y="705.0" class="">符合条件时有限恢复</text>
+<text x="835" y="736.0" class="">否则人工排查后再调度</text>
+<path d="M654 698H696" fill="none" stroke="#b95226" stroke-width="2.3" marker-end="url(#back)"/>
+<path d="M835 780V756" fill="none" stroke="#b95226" stroke-width="2.3" marker-end="url(#back)"/>
+<path d="M182 890V924" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M506 890V924" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="34" y="926" width="296" height="100" rx="12" fill="white" stroke="#c2d5cc"/>
+<text x="182" y="967.5" class="h">只读复核通过</text>
+<text x="182" y="998.5" class="">核查证据，记录完成</text>
+<rect x="358" y="926" width="296" height="100" rx="12" fill="white" stroke="#c2d5cc"/>
+<text x="506" y="967.5" class="h">写入审查通过</text>
+<text x="506" y="998.5" class="">核对基线 → 合入 → 回归</text>
+<path d="M654 976H696" fill="none" stroke="#b95226" stroke-width="2.3" marker-end="url(#back)"/>
+<rect x="698" y="926" width="274" height="100" rx="12" fill="#fff2e7" stroke="#c2d5cc"/>
+<text x="835" y="967.5" class="h">基线变化或回归失败</text>
+<text x="835" y="998.5" class="">检查现场，修复后复验</text>
+<path d="M182 1026V1060" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M506 1026V1060" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="34" y="1062" width="620" height="100" rx="12" fill="#103441" stroke="#c2d5cc"/>
+<text x="344" y="1103.5" class="h light">06　汇总任务结果与交付凭据</text>
+<text x="344" y="1134.5" class="light">按计划检查完成状态，按成果记录文件版本</text>
+<path d="M654 1112H696" fill="none" stroke="#b95226" stroke-width="2.3" marker-end="url(#back)"/>
+<rect x="698" y="1062" width="274" height="100" rx="12" fill="#fff2e7" stroke="#c2d5cc"/>
+<text x="835" y="1103.5" class="h">计划还有未完成任务</text>
+<text x="835" y="1134.5" class="">继续调度或解除阻塞 → 03</text>
+<path d="M344 1162V1187H258V1210" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M344 1187H742V1210" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="34" y="1212" width="448" height="106" rx="12" fill="white" stroke="#c2d5cc"/>
+<text x="258" y="1241.0" class="h">计划级交付检查</text>
+<text x="258" y="1272.0" class="">任务全部完成，按配置核验清单与文件</text>
+<text x="258" y="1303.0" class="">未通过 → 待复验，修复后重查 06</text>
+<rect x="518" y="1212" width="448" height="106" rx="12" fill="white" stroke="#c2d5cc"/>
+<text x="742" y="1241.0" class="h">单项成果检查</text>
+<text x="742" y="1272.0" class="">核对成果状态、当前版本与文件摘要</text>
+<text x="742" y="1303.0" class="">成果不完整、过期或内容变化 → 拦截</text>
+<path d="M258 1318V1348" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<path d="M742 1318V1348" fill="none" stroke="#34756a" stroke-width="2.3" marker-end="url(#go)"/>
+<rect x="34" y="1350" width="448" height="116" rx="12" fill="#daeee5" stroke="#c2d5cc"/>
+<text x="258" y="1384.0" class="h">07　业务验收</text>
+<text x="258" y="1415.0" class="">管理者核对当前交付并签收</text>
+<text x="258" y="1446.0" class="">目标变化 → 修订需求 01，重新规划 02</text>
+<rect x="518" y="1350" width="448" height="116" rx="12" fill="#daeee5" stroke="#c2d5cc"/>
+<text x="742" y="1384.0" class="h">08　成果管理与可选发布</text>
+<text x="742" y="1415.0" class="">保留本地版本，按需发起网站或微信发布</text>
+<text x="742" y="1446.0" class="">发布单独确认，微信默认存草稿</text>
 </svg>
