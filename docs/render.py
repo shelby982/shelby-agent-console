@@ -27,6 +27,7 @@ def table(block):
     cells_html.append('</tbody></table>')
     return ''.join(cells_html)
 
+flow_links={'workflow':'A 调度','verification':'B 验证','delivery-flow':'C 交付'}
 for num,(key,section) in enumerate(zip(ids,sections),1):
     header,*blocks=section.strip().split('\n\n')
     label,title=header.split(' | ')
@@ -42,12 +43,17 @@ for num,(key,section) in enumerate(zip(ids,sections),1):
     parts=iter(blocks)
     first=True
     for block in parts:
-        diagram=re.fullmatch(r'!\[(.+?)\]\(docs/(architecture|workflow)\.svg\)',block)
+        diagram=re.fullmatch(r'!\[(.+?)\]\(docs/(architecture|workflow|verification|delivery-flow)\.svg\)',block)
         if key=='arch' and diagram:
             alt,name=diagram.groups()
             svg=base64.b64encode((here/(name+'.svg')).read_bytes()).decode()
             label='架构图' if name=='architecture' else '流程图'
-            main.append(f'<figure class="architecture"><button type="button" data-label="{label}" aria-expanded="false">放大{label}</button><div tabindex="0" aria-label="{label}，可滚动查看"><img alt="{inline(alt)}" src="data:image/svg+xml;base64,{svg}"></div></figure>')
+            links=''
+            if name in flow_links:
+                links='<div class="flowLinks">'+''.join(
+                    f'<a href="#diagram-{target}"'+(' aria-current="location"' if target==name else '')+f'>{title}</a>'
+                    for target,title in flow_links.items())+'</div>'
+            main.append(f'<figure class="architecture" id="diagram-{name}">{links}<button type="button" aria-label="放大{inline(alt)}" data-label="{label}" aria-expanded="false">放大{label}</button><div class="diagramScroll" tabindex="0" aria-label="{label}，可滚动查看"><img alt="{inline(alt)}" src="data:image/svg+xml;base64,{svg}"></div></figure>')
         elif block.startswith('| '):
             main.append(table(block))
         elif block.startswith('#### '):

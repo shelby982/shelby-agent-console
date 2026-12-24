@@ -92,7 +92,12 @@ section{padding:28px 0}
 }
 @media print{.map h3{break-after:avoid}.map tr,.map li{break-inside:avoid}}
 .architecture{margin:24px 0}
-.architecture div{overflow:auto;border-radius:14px}
+.architecture .diagramScroll{overflow:auto;border-radius:14px;clear:both}
+.flowLinks{float:left;display:flex;gap:14px;font-size:14px;line-height:30px}
+.flowLinks a{color:#216658;text-decoration:underline;text-underline-offset:4px}
+.flowLinks a[aria-current]{color:#a33c1c;font-weight:700;text-decoration:none}
+@media(max-width:540px){.flowLinks{font-size:13px;gap:8px}.architecture button{font-size:13px;padding:4px}}
+@media print{.flowLinks{display:none}.architecture img{max-height:90vh;object-fit:contain}}
 .architecture img{display:block;width:100%;cursor:zoom-in}
 .architecture button{display:block;margin:0 0 10px auto;color:#225f55;font-weight:650}
 .architecture button[aria-expanded=true]+div img{min-width:1050px;cursor:zoom-out}
@@ -118,7 +123,8 @@ all('.architecture').forEach(figure=>{
 const zoom=figure.querySelector('button')
 zoom.onclick=()=>{const open=zoom.getAttribute('aria-expanded')!=='true'
  zoom.setAttribute('aria-expanded',String(open))
- zoom.textContent=(open?'还原':'放大')+zoom.dataset.label}
+ zoom.textContent=(open?'还原':'放大')+zoom.dataset.label
+ zoom.setAttribute('aria-label',(open?'还原':'放大')+figure.querySelector('img').alt)}
 figure.querySelector('img').onclick=()=>zoom.click()
 })
 const toc=$('#tocBtn')

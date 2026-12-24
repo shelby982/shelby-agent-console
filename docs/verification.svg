@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1450" viewBox="0 0 1000 1450" role="img" aria-labelledby="title desc">
+<title id="title">B · 任务验证与失败恢复</title><desc id="desc">只读任务和写入任务都要独立复核、核查完成凭据。写入还要先验证副本，再核对基线并通过集成回归。未通过时按原因决定返工、阻塞或重新规划。</desc>
+<defs>
+<marker id="ok" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#237063"/></marker>
+<marker id="no" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b74c23"/></marker>
+<style>
+text{font:19px "PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#24494f}
+.h{font-weight:650;font-size:21px;fill:#113942}.light{fill:white}.no,.ok{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f1f6f3;stroke-width:7;stroke-linejoin:round}
+.no{fill:#a03c16}.ok{fill:#176452}
+</style></defs>
+<rect width="1000" height="1450" rx="20" fill="#f1f6f3"/>
+<rect x="82" y="22" width="540" height="84" rx="12" fill="#0d3944" stroke="#b2c9bf"/>
+<text x="352" y="56" class="h light">B　调度执行后，检查返回结果</text>
+<text x="352" y="86" class="light">校验执行记录与输出，失败转入下方异常处理</text>
+<path d="M352 106V148" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<path d="M162 179L190 150H514L542 179L514 208H190Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="352" y="186" class="h">任务是否写入项目？</text>
+<path d="M162 179H89V446H145" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="89" y="305" class="ok">只读</text>
+<path d="M352 208V266" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="352" y="244" class="ok">写入</text>
+<path d="M147 310L175 268H529L557 310L529 352H175Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="352" y="302" class="h">V1　副本验证通过？</text>
+<text x="352" y="332" class="">变更范围、文件、配置与测试</text>
+<path d="M352 352V402" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="352" y="384" class="ok">通过</text>
+<path d="M147 446L175 404H529L557 446L529 488H175Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="352" y="438" class="h">V2　独立复核通过？</text>
+<text x="352" y="468" class="">对照验收标准、原始依据与结果</text>
+<path d="M352 488V549" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="352" y="525" class="ok">PASS · 写入</text>
+<path d="M180 488H89V858H145" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="89" y="691" class="ok">PASS · 只读</text>
+<path d="M147 593L175 551H529L557 593L529 635H175Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="352" y="585" class="h">V3　合入前仍然一致？</text>
+<text x="352" y="615" class="">版本、依赖、基线、配置与副本</text>
+<path d="M352 635V694" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="352" y="671" class="ok">一致 · 合入</text>
+<path d="M147 738L175 696H529L557 738L529 780H175Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="352" y="730" class="h">V4　集成回归通过？</text>
+<text x="352" y="760" class="">在实际工作区重跑验证并比对文件</text>
+<path d="M352 780V814" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<path d="M147 858L175 816H529L557 858L529 900H175Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="352" y="850" class="h">V5　完成凭据有效？</text>
+<text x="352" y="880" class="">复核证据、交付凭据及写入回归记录</text>
+<path d="M352 900V963" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="352" y="938" class="ok">通过</text>
+<rect x="115" y="965" width="474" height="58" rx="12" fill="#0d3944" stroke="#b2c9bf"/>
+<text x="352" y="1001" class="h light">任务完成 · 返回 A 检查剩余任务</text>
+<path d="M557 310H650" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="604" y="310" class="no">未通过</text>
+<rect x="652" y="268" width="290" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="797" y="302" class="h">保留副本与失败报告</text>
+<text x="797" y="332" class="">禁止合入</text>
+<path d="M942 310H968" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M557 446H650" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="604" y="446" class="no">未通过</text>
+<rect x="652" y="404" width="290" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="797" y="438" class="h">读取复核意见</text>
+<text x="797" y="468" class="">区分退回、证据或环境问题</text>
+<path d="M942 446H968" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M557 593H650" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="604" y="593" class="no">变化</text>
+<rect x="652" y="551" width="290" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="797" y="585" class="h">阻止旧版本合入</text>
+<text x="797" y="615" class="">重新核对基线与输入</text>
+<path d="M942 593H968" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M557 738H650" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="604" y="738" class="no">未通过</text>
+<rect x="652" y="696" width="290" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="797" y="730" class="h">按事务日志尝试恢复</text>
+<text x="797" y="760" class="">检查现场及回归失败记录</text>
+<path d="M942 738H968" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M557 858H650" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="604" y="858" class="no">缺失</text>
+<rect x="652" y="816" width="290" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="797" y="850" class="h">任务不能标记完成</text>
+<text x="797" y="880" class="">补查缺失的验证记录</text>
+<path d="M942 858H968" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M622 64H968V1094H718" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="796" y="64" class="no">执行或记录校验失败</text>
+<path d="M280 1094L308 1065H688L716 1094L688 1123H308Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="498" y="1101" class="h">失败原因与恢复条件</text>
+<path d="M280 1094H165V1170" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="157" y="1094" class="no">缺陷 / REWORK</text>
+<path d="M498 1123V1158" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<path d="M670 1123V1142H835V1158" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="835" y="1142" class="no">方案失效</text>
+<path d="M19 1201L47 1172H283L311 1201L283 1230H47Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="165" y="1208" class="h">返工次数已超限？</text>
+<rect x="344" y="1160" width="308" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="498" y="1194" class="h">环境、配置或证据问题</text>
+<text x="498" y="1224" class="">修复后从失败环节重验</text>
+<rect x="696" y="1160" width="278" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="835" y="1194" class="h">架构或需求变化</text>
+<text x="835" y="1224" class="">回到 A 修订计划</text>
+<path d="M165 1230V1298" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="165" y="1271" class="ok">否</text>
+<rect x="24" y="1300" width="282" height="84" rx="12" fill="white" stroke="#b2c9bf"/>
+<text x="165" y="1334" class="h">记录意见 · 重新入队</text>
+<text x="165" y="1364" class="">回到 A，重新调度执行</text>
+<path d="M311 1201H331V1342H387" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="331" y="1280" class="no">是</text>
+<rect x="389" y="1300" width="516" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="647" y="1334" class="h">阻塞或等待处理</text>
+<text x="647" y="1364" class="">符合条件时有限恢复，否则人工处理后重查</text>
+<text x="500" y="1420" class="">终验发现正式文件缺陷时，先阻塞并修复源文件，再重新验证。</text>
+<path d="M24 1342H10V64H80" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+</svg>

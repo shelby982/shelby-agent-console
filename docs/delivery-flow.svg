@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200" viewBox="0 0 1000 1200" role="img" aria-labelledby="title desc">
+<title id="title">C · 项目交付、业务签收与单项发布</title><desc id="desc">计划全部完成后检查交付清单，检查失败需要复验。发布由用户另行发起，核对成果与文件版本，签收不会触发发布。</desc>
+<defs>
+<marker id="ok" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#237063"/></marker>
+<marker id="no" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b74c23"/></marker>
+<style>
+text{font:19px "PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#24494f}
+.h{font-weight:650;font-size:21px;fill:#113942}.light{fill:white}.no,.ok{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f1f6f3;stroke-width:7;stroke-linejoin:round}
+.no{fill:#a03c16}.ok{fill:#176452}
+</style></defs>
+<rect width="1000" height="1200" rx="20" fill="#f1f6f3"/>
+<rect x="55" y="30" width="890" height="58" rx="12" fill="#0d3944" stroke="#b2c9bf"/>
+<text x="500" y="66" class="h light">C　两条独立路径 · 业务签收不会自动触发发布</text>
+<rect x="64" y="119" width="392" height="84" rx="12" fill="white" stroke="#b2c9bf"/>
+<text x="260" y="153" class="h">计划内任务已全部完成</text>
+<text x="260" y="183" class="">接图 A 的计划完成分支</text>
+<rect x="546" y="119" width="392" height="84" rx="12" fill="white" stroke="#b2c9bf"/>
+<text x="742" y="153" class="h">用户主动选择单项成果</text>
+<text x="742" y="183" class="">可在业务签收前发起</text>
+<path d="M260 203V261" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<path d="M742 203V261" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<path d="M78 292L106 263H414L442 292L414 321H106Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="260" y="299" class="h">已配置项目交付清单？</text>
+<path d="M78 292H26V730H76" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="45" y="377" class="ok">未配置</text>
+<path d="M260 321V378" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="260" y="356" class="ok">已配置</text>
+<path d="M78 422L106 380H414L442 422L414 464H106Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="260" y="414" class="h">V6　项目检查通过？</text>
+<text x="260" y="444" class="">核对清单、绑定、文件和版本</text>
+<path d="M442 422H483V730H444" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="482" y="574" class="ok">通过</text>
+<path d="M260 464V522" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="260" y="500" class="no">未通过</text>
+<rect x="85" y="524" width="350" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="260" y="558" class="h">待复验 · 定位问题</text>
+<text x="260" y="588" class="">修复文件，必要时重跑相关任务</text>
+<path d="M85 566H64V422H76" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="64" y="493" class="no">重验</text>
+<path d="M78 730L106 701H414L442 730L414 759H106Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="260" y="737" class="h">管理者是否签收？</text>
+<path d="M260 759V826" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="260" y="799" class="ok">是</text>
+<rect x="95" y="828" width="330" height="58" rx="12" fill="#0d3944" stroke="#b2c9bf"/>
+<text x="260" y="864" class="h light">记录当前版本的签收意见</text>
+<path d="M120 759V808H50V981H82" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="50" y="850" class="no">否</text>
+<rect x="84" y="939" width="352" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="260" y="973" class="h">继续待验收或提出修订</text>
+<text x="260" y="1003" class="">目标变化时回到 A 重新规划</text>
+<path d="M546 305L574 263H910L938 305L910 347H574Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="742" y="297" class="h">V7　成果具备发布条件？</text>
+<text x="742" y="327" class="">当前有效、完整且状态允许</text>
+<path d="M742 347V407" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="742" y="384" class="ok">是</text>
+<path d="M546 451L574 409H910L938 451L910 493H574Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="742" y="443" class="h">文件和版本核验通过？</text>
+<text x="742" y="473" class="">路径、类型、大小与摘要</text>
+<path d="M938 305H952V451" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M938 451H952V542H840V547" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="950" y="387" class="no">否</text>
+<text x="949" y="495" class="no">否</text>
+<rect x="564" y="549" width="356" height="84" rx="12" fill="#ffeadb" stroke="#b2c9bf"/>
+<text x="742" y="583" class="h">拦截发布</text>
+<text x="742" y="613" class="">刷新版本或修复文件后重新选择</text>
+<path d="M920 591H989V161H940" fill="none" stroke="#b74c23" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#no)"/>
+<text x="956" y="221" class="no">重选</text>
+<path d="M742 493V505H542V730H558" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="562" y="680" class="ok">通过</text>
+<path d="M560 730L588 701H896L924 730L896 759H588Z" fill="#d0ece0" stroke="#237063" stroke-width="2"/>
+<text x="742" y="737" class="h">人工核对公开范围与渠道</text>
+<path d="M742 759V826" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="742" y="799" class="ok">确认发布</text>
+<rect x="557" y="828" width="370" height="84" rx="12" fill="white" stroke="#b2c9bf"/>
+<text x="742" y="862" class="h">按选择提交网站或微信</text>
+<text x="742" y="892" class="">微信默认草稿，正式发布另行确认</text>
+<path d="M924 730H974V1011H929" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="974" y="862" class="ok">取消</text>
+<rect x="557" y="982" width="370" height="58" rx="12" fill="white" stroke="#b2c9bf"/>
+<text x="742" y="1018" class="h">保留本地成果，不对外提交</text>
+<path d="M557 870H525V1127H550" fill="none" stroke="#237063" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="526" y="968" class="ok">提交后</text>
+<rect x="552" y="1085" width="380" height="84" rx="12" fill="#0d3944" stroke="#b2c9bf"/>
+<text x="742" y="1119" class="h light">逐渠道核对回执</text>
+<text x="742" y="1149" class="light">超时先查远端，避免重复提交</text>
+</svg>
