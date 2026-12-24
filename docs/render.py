@@ -4,7 +4,7 @@ from pathlib import Path
 
 here=Path(__file__).resolve().parent
 intro,*sections=(here.parent/'README.md').read_text().split('\n## ')
-ids=['idea','how','install','advanced','faq','arch']
+ids=['idea','how','install','advanced','arch','faq']
 assert len(ids)==len(sections)
 nav=[]
 main=[]
