@@ -1,5 +1,5 @@
 """Publish only rendered public files to a dedicated, single-snapshot Pages branch."""
-import fcntl, json, os, re, runpy, shutil, subprocess, tempfile
+import fcntl, html, json, os, re, runpy, shutil, subprocess, tempfile
 from pathlib import Path
 
 store = runpy.run_path(str(Path(__file__).with_name('site_store.py')))
@@ -53,6 +53,26 @@ def journal(web, rows):
         start,sep,content=raw.partition('<iframe ')
         if not sep or '<style>' not in start:raise ValueError('无法识别公开页结构')
         nav="""<style>body{margin:0;background:#f8f5eb;color:#203931}nav{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #abb0a7;box-sizing:border-box}a{color:inherit;text-decoration:none;font:14px sans-serif}b{font:bold italic 23px Georgia}em{color:#d95632}iframe{display:block;width:100%;height:calc(100vh - 48px);height:calc(100dvh - 48px);border:0}nav+nav,html.embedded nav{display:none}html.embedded iframe{height:100vh;height:100dvh}</style><script>if(self!==top && location.href==="about:srcdoc")document.documentElement.classList.add("embedded")</script><nav data-journal><a href="./"><b>shelby<em>.</em></b></a><a href="./#notes">← 山海手记 · 文章目录</a></nav>"""
+        # A bare fragment in srcdoc resolves against the outer page URL.
+        if 'href=&quot;#toc&quot;' in content and 'data-journal-fragments' not in content:
+            handler="""<script data-journal-fragments>
+window.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest?.('a[href^="#"]');
+  if (!link || link.target || link.hasAttribute('download')) return;
+  const hash = link.getAttribute('href');
+  let id;
+  try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  event.preventDefault();
+  if (location.hash !== hash) location.hash = hash;
+  target.scrollIntoView({block:'start'});
+});
+</script>"""
+            end=content.rfind('&lt;/body&gt;')
+            if end>=0:
+                content=content[:end]+html.escape(handler)+content[end:]
         store['write'](target,start.partition('<style>')[0]+nav+sep+content)
     store['write'](web/'index.html',template.replace('{{entries}}',''.join(entries) or '<p>暂无公开文章</p>'))
 
